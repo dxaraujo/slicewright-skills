@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "slicewright": {
+      "url": "<origin>/mcp",
+      "headers": {
+        "Authorization": "Bearer ${APP_MCP_TOKEN}"
+      },
+      "autoApprove": [
+        "get_context",
+        "search_items",
+        "get_item",
+        "get_brief",
+        "get_dashboard",
+        "get_ceremony",
+        "get_sprint"
+      ]
+    }
+  }
+}

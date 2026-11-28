@@ -1,0 +1,3 @@
+[mcp_servers.slicewright]
+url = "<origin>/mcp"
+bearer_token_env_var = "APP_MCP_TOKEN"

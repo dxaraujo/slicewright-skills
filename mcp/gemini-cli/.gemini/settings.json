@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "slicewright": {
+      "httpUrl": "<origin>/mcp",
+      "headers": {
+        "Authorization": "Bearer $APP_MCP_TOKEN"
+      }
+    }
+  }
+}

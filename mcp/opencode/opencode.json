@@ -1,0 +1,14 @@
+{
+  "mcp": {
+    "servers": {
+      "slicewright": {
+        "type": "remote",
+        "url": "<origin>/mcp",
+        "oauth": false,
+        "headers": {
+          "Authorization": "Bearer {env:APP_MCP_TOKEN}"
+        }
+      }
+    }
+  }
+}
