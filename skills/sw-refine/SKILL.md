@@ -2,20 +2,21 @@
 name: sw-refine
 description: "Refines an accepted Slicewright Slice or Bug into a Brief a person can approve - Rules, Scenarios (Given, When, Then, with real values), Constraints and Questions - by interview and research, with Example Mapping for sizes M and L. Use when the person says \"refine slice-43\", \"detail this item\", \"write the scenarios\", \"what are the rules of this bug\", or an item is Accepted and not yet Ready."
 metadata:
-  kitVersion: "5.0.0"
-  contractMajor: "5"
+  kitVersion: "6.0.0"
+  contractMajor: "6"
 ---
 
 # Refine
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (5). If they differ, stop with one line: "This kit is for contract 5.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
 5. Never write, print or ask for the token. It lives only in the environment variable `APP_MCP_TOKEN`.
 6. `get_item` lists every transition from the item's status with its gates and a `nextAction` for each blocked one. Follow it; never hard-code the road of a status. A gate that is `pending` needs a person: stop and tell them.
+   Approvals and state changes are always a person's, whatever the item's Autonomy: record one only after the explicit yes of the person operating; on an autopilot item with no one in the session, stop at the gate.
 7. A write that fails (an MCP call or a file) is said to the person and stops the phase. Never go on as if it were recorded.
 8. If what this skill needs from an earlier phase is missing (a Brief, a Spec, a plan, a branch), name the skill that produces it and stop.
 
@@ -74,7 +75,7 @@ Many question cards, or a rule with no example, mean the item is not ready. Say 
 ## Writing
 
 - `update_brief` `add`: Rules, Scenarios, Constraints, References (the sources and the research notes) and Questions.
-- Never invent a rule or a value. On an autopilot token add only Questions.
+- Never invent a rule or a value. On an item whose Autonomy is autopilot add only Questions.
 - Read the Brief back with `get_brief` before you show it.
 
 ## Approval
@@ -135,4 +136,4 @@ The Brief lives in the app; the Spec lives in the repository, on the item's bran
 
 ## Never
 
-Approve the Brief; add anything but Questions on an autopilot token; invent a rule or a value; renumber a Scenario code.
+Approve the Brief; add anything but Questions on an item whose Autonomy is autopilot; invent a rule or a value; renumber a Scenario code.

@@ -2,20 +2,21 @@
 name: sw-develop
 description: "Takes a Slicewright item from Ready to its pull request, test first, task by task from the Spec's tasks.md, with a baseline, the full suite shown with its output, deviations, lessons and the archive as the last commit. Use when the person says \"develop slice-43\", \"implement this item\", \"start the item\", \"fix bug-234\", \"continue slice-43\", or a reviewer sent the item back."
 metadata:
-  kitVersion: "5.0.0"
-  contractMajor: "5"
+  kitVersion: "6.0.0"
+  contractMajor: "6"
 ---
 
 # Develop
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (5). If they differ, stop with one line: "This kit is for contract 5.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
 5. Never write, print or ask for the token. It lives only in the environment variable `APP_MCP_TOKEN`.
 6. `get_item` lists every transition from the item's status with its gates and a `nextAction` for each blocked one. Follow it; never hard-code the road of a status. A gate that is `pending` needs a person: stop and tell them.
+   Approvals and state changes are always a person's, whatever the item's Autonomy: record one only after the explicit yes of the person operating; on an autopilot item with no one in the session, stop at the gate.
 7. A write that fails (an MCP call or a file) is said to the person and stops the phase. Never go on as if it were recorded.
 8. If what this skill needs from an earlier phase is missing (a Brief, a Spec, a plan, a branch), name the skill that produces it and stop.
 
@@ -39,7 +40,7 @@ Copy this list into your answer and tick it as you go.
 - Autonomy is one of the workflow's three keys, chosen at `start`:
   - manual: stop after each task, show it, continue only on the person's yes;
   - supervised: go task to task; stop at a deviation that needs a decision, when stuck, and before any push;
-  - autopilot: no stop between tasks up to `submit_for_agent_review`; the hard stops stay (gate pending, architectural deviation, stuck, push or merge), and every item you create has `derivedFrom`. There is no time or cost ceiling: the token profile and the app's limits are the bound.
+  - autopilot: no stop between tasks up to `submit_for_agent_review`; the hard stops stay (gate pending, architectural deviation, stuck, push or merge), and you do not call `create_items`: record a suggested item as a deviation or a Question. There is no time or cost ceiling: the app's limits are the bound.
 - In every autonomy a push or merge needs the person's yes.
 
 ## Branch and worktree
@@ -70,7 +71,7 @@ Each case goes in `log_progress.deviations` as `{type, description}`.
 | Case | Do |
 |---|---|
 | Light deviation from the plan | fix it, record it (`type: approach`) |
-| Out of scope | `create_items` with `derivedFrom`; do not do it here |
+| Out of scope | `create_items` with `derivedFrom` after the operator's yes (on an autopilot item, a deviation or a Question); do not do it here |
 | A rule with no decision | a Question in the Brief (`update_brief`); only that task waits |
 | Approved Brief text must change | stop; the person who owns the Brief changes it |
 | Architectural or irreversible | stop and ask the person |
@@ -82,7 +83,7 @@ Two fixes in a row for the same failure with no progress, or a full context: sto
 
 ## Database
 
-Read only. A DDL you cannot apply (a person or another team does) is its own item: `create_items` with `derivedFrom`; it blocks only the tasks that depend on it. Migration files that are code in the repository stay normal tasks. The pull request says "DDL pending".
+Read only. A DDL you cannot apply (a person or another team does) is its own item: `create_items` with `derivedFrom` after the operator's yes (on an autopilot item, a deviation or a Question); it blocks only the tasks that depend on it. Migration files that are code in the repository stay normal tasks. The pull request says "DDL pending".
 
 ## Rework and lessons
 

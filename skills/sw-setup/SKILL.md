@@ -2,8 +2,8 @@
 name: sw-setup
 description: "Sets up Slicewright in this project, from inside the client - installs the agents, merges the MCP entry, checks the token variable and the contract, picks the Spec format and writes the project's Commands section. Run once per project. Use when the person says \"set up slicewright\", \"install the agents\", \"connect this client\", \"check the connection\", or when another skill stops and names sw-setup."
 metadata:
-  kitVersion: "5.0.0"
-  contractMajor: "5"
+  kitVersion: "6.0.0"
+  contractMajor: "6"
 ---
 
 # Setup
@@ -18,11 +18,11 @@ How to run: one question per message. Detect first, then ask the person to confi
 2. Copy each file of `assets/agents/<client>/` to its place (the path inside is relative to the project root). If the target exists with other content, show the difference and ask before replacing it; never overwrite a file a person edited.
 3. Open the client's MCP file. If the `slicewright` entry is missing, merge it in and keep every other entry; if the file cannot be parsed, leave it alone and show the entry to paste. Replace `<origin>` with the server's address (ask). A production address is never accepted as the test URL.
 4. Check that `APP_MCP_TOKEN` is set: report "set" or "not set", never its value. Not set: tell the person to export it in the shell the client starts from, and mark step 5 as `not run`.
-5. Call `get_context` once. Works and the major of `contractVersion` is 5: say so. Otherwise say which: the token does not work, or the server speaks another contract and the kit tag of its major must be installed.
+5. Call `get_context` once. Works and the major of `contractVersion` is 6: say so. Otherwise say which: the token does not work, or the server speaks another contract and the kit tag of its major must be installed.
 6. Spec format: look for `openspec/` and `.kiro/specs/` and confirm what you find. If neither exists, ask once which to use and create the folder: run the tool's own init if it is installed, otherwise create the empty folder. If both exist, say so and leave the choice to each item.
 7. Add `.slicewright/local/` to `.gitignore`, merging: create the file if missing, keep every line, add nothing twice.
 8. Commands: read the "Commands" section of the client's instruction file. If it is missing, ask for the commands one at a time and, after a yes to the text you show, write it there, adding to the file and never replacing what is in it.
-9. Print the profile advice: `full` for `sw-develop` and the specifier, `autopilot` for an unattended run, `read_only` for `sw-status`, the researcher, the reviewer and the verifier unless they record. Then list each step with its status.
+9. Print the profile advice: `full` for `sw-develop` and the specifier (how far an agent runs alone comes from the item's Autonomy, not from the token), `read_only` for `sw-status`, the researcher, the reviewer and the verifier unless they record. Then list each step with its status.
 
 ## The project's commands
 
