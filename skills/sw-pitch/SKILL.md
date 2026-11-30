@@ -2,7 +2,7 @@
 name: sw-pitch
 description: "Shapes a Slicewright Epic into a one-page pitch of five parts - problem, appetite, solution sketch, rabbit holes with no-gos, and out of scope - by interview and research, for Product to bet on. Use when the person says \"pitch this epic\", \"shape the epic\", \"write the pitch\", or an Epic is Accepted and needs a bet."
 metadata:
-  kitVersion: "6.0.1"
+  kitVersion: "6.1.0"
   contractMajor: "6"
 ---
 

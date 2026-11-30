@@ -2,7 +2,7 @@
 name: sw-slicewright
 description: "Guide and router for Slicewright work. Use when the request is about an item, a sprint, the board or the flow and it is not clear which sw- skill fits."
 metadata:
-  kitVersion: "6.0.1"
+  kitVersion: "6.1.0"
   contractMajor: "6"
 ---
 
@@ -36,6 +36,7 @@ Before acting, ask the person which flow they want, with your recommendation fro
 | Plan a Standard-track item | `sw-plan` |
 | Build an item to the pull request | `sw-develop` |
 | Review a plan or code independently | `sw-review` |
+| Weigh a hard design choice, or find the cause of a failure with no visible cause | `sw-design` |
 | Run the app and evidence every Scenario | `sw-verify` |
 | Attend a Request | `sw-support` |
 | Numbers, a lookup, what is next | `sw-status` |

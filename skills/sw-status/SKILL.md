@@ -2,7 +2,7 @@
 name: sw-status
 description: "Shows where Slicewright work stands and suggests the next step in a fixed order. Reads only. Use when the person says \"how are we doing\", \"where is slice-43\", \"what is blocked\", \"what should I do next\", \"what is next\"."
 metadata:
-  kitVersion: "6.0.1"
+  kitVersion: "6.1.0"
   contractMajor: "6"
 ---
 

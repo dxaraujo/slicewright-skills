@@ -2,7 +2,7 @@
 name: sw-support
 description: "Helps a person attend a Slicewright Request - accept it, work it, conclude it - while the person decides and acts. Use when the person says \"attend this request\", \"support request-12\", \"help me answer this\", or an item of type Request needs work."
 metadata:
-  kitVersion: "6.0.1"
+  kitVersion: "6.1.0"
   contractMajor: "6"
 ---
 

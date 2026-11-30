@@ -2,7 +2,7 @@
 name: sw-plan
 description: "Writes the Spec of a non-Trivial Slicewright item in the repository, before any code - a full Spec with an approval stop on Standard, a Quick Spec on Fast, a bugfix Spec on a Bug - with decisions, a done-criteria table and tasks that are test first, one per behaviour. Also replans an approved plan that no longer serves. Use when the person says \"plan slice-43\", \"write the spec\", \"make the tasks\", \"replan slice-43\", \"the plan changed\", or when sw-develop finds no Spec folder."
 metadata:
-  kitVersion: "6.0.1"
+  kitVersion: "6.1.0"
   contractMajor: "6"
 ---
 
@@ -72,7 +72,7 @@ Read the code before you write anything about it. Facts only: no plan, no opinio
 ## Decisions
 
 - Each real choice lists the alternatives (two or three), the one you recommend and the reason. A choice with no alternative is not a decision.
-- An architectural or irreversible choice (a data model, a contract, a dependency, a migration) is a stop: show it and wait for the person.
+- An architectural or irreversible choice (a data model, a contract, a dependency, a migration): call the skill `sw-design` (agent `sw-architect`) for its alternatives and its recommendation; the choice is a stop: show it and wait for the person.
 - If the repository already has an ADR folder (`docs/adr`, `docs/decisions`, `adr`), an architectural decision also gets an ADR there. If it does not, the decision stays in the Spec. Never create the folder.
 - A rule, value or actor with no source in the Brief is a Question for the Brief, not a guess.
 

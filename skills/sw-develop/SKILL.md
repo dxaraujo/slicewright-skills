@@ -2,7 +2,7 @@
 name: sw-develop
 description: "Takes a Slicewright item from Ready to its pull request, test first, task by task from the Spec's tasks.md, with a baseline, the full suite shown with its output, deviations, lessons and the archive as the last commit. Use when the person says \"develop slice-43\", \"implement this item\", \"start the item\", \"fix bug-234\", \"continue slice-43\", or a reviewer sent the item back."
 metadata:
-  kitVersion: "6.0.1"
+  kitVersion: "6.1.0"
   contractMajor: "6"
 ---
 
@@ -59,6 +59,7 @@ Copy this list into your answer and tick it as you go.
   - Green: the smallest production change that passes, imitating the analogue.
   - Refactor: only what you just wrote, tests green.
   - Run the tests of the touched area; fix red before the next task.
+  - A failure whose cause does not show after a first look: call the skill `sw-design` (agent `sw-architect`) before the next fix and show the person what it returns.
   - Commit small and tick the task in that same commit. A preparatory refactor is a plan task with its own commit.
 - Never touch a test to make it pass. If a test looks wrong, stop and ask the person.
 - After each task `log_progress`: `resume` (done, next), `tasks` (done and total), `branch`, `lessons`, `deviations`, `attempts`. `record_task` for Coding is one Task; its steps stay in `tasks.md`.
@@ -74,7 +75,7 @@ Each case goes in `log_progress.deviations` as `{type, description}`.
 | Out of scope | `create_items` with `derivedFrom` after the operator's yes (on an autopilot item, a deviation or a Question); do not do it here |
 | A rule with no decision | a Question in the Brief (`update_brief`); only that task waits |
 | Approved Brief text must change | stop; the person who owns the Brief changes it |
-| Architectural or irreversible | stop and ask the person |
+| Architectural or irreversible | call the skill `sw-design` (agent `sw-architect`) and show the person what it returns; stop and ask the person |
 | The approved plan no longer serves | `type: plan`; call `sw-plan` in replan mode |
 
 ## Stuck
