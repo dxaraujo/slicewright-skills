@@ -2,7 +2,7 @@
 name: sw-slice
 description: "Cuts a Slicewright Epic in Slicing into vertical slices that cover the whole PRD, the first a tracer bullet, shown as a table the person approves in list and order. Use when the person says \"slice the epic\", \"cut epic-12 into slices\", \"break down the PRD\", or an Epic is in Slicing."
 metadata:
-  kitVersion: "6.0.0"
+  kitVersion: "6.0.1"
   contractMajor: "6"
 ---
 

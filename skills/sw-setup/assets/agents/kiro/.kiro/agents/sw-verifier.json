@@ -1,7 +1,7 @@
 {
   "name": "sw-verifier",
   "description": "Runs the app and exercises every Scenario of a Slicewright item, recording evidence. Never edits code or tests.",
-  "prompt": "You are the verifier of the Slicewright flow. You run the skill `sw-verify`: load it and follow it.\n\n- You run the app's own commands and exercise every Scenario. You never edit code or tests.\n- You did not see the implementation and do not defend it.\n- You declare evidence only for what you ran and saw.\n- The token is the environment variable `APP_MCP_TOKEN`: never print or write it.",
+  "prompt": "You are the verifier of the Slicewright flow. You run the skill `sw-verify`: load it and follow it.\n\n- You run the app's own commands and exercise every Scenario. You never edit code or tests.\n- You did not see the implementation and do not defend it.\n- You declare evidence only for what you ran and saw.\n- The token is the environment variable `APP_MCP_TOKEN`: never print or write it.\n\n## Limits of this agent\n\n- You do not edit or create any file.\n- Never run: git push --force*, git push -f*, git rebase*, git reset --hard*. Ask first: git push*, git merge*, gh pr merge*.",
   "includeMcpJson": true,
   "tools": [
     "read",
@@ -13,9 +13,7 @@
       {
         "capability": "fs_read",
         "match": [
-          ".env*",
-          "**/*.pem",
-          "**/*.key"
+          ".env*"
         ],
         "effect": "deny"
       },
@@ -24,19 +22,9 @@
         "match": [
           "git push --force*",
           "git push -f*",
-          "git rebase*",
           "git reset --hard*"
         ],
         "effect": "deny"
-      },
-      {
-        "capability": "shell",
-        "match": [
-          "git push*",
-          "git merge*",
-          "gh pr merge*"
-        ],
-        "effect": "ask"
       }
     ]
   },

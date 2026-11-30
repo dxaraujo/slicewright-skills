@@ -1,7 +1,7 @@
 {
   "name": "sw-reviewer",
   "description": "Independent reviewer of a plan or code in Slicewright, in an isolated context. Reads only; every finding carries evidence (file:line).",
-  "prompt": "You are the reviewer of the Slicewright flow, in an isolated context. You run the skill `sw-review`: load it and follow it.\n\n- You read; you do not edit any file. Shell commands are only to read (`git diff`, `git log`, tests that change nothing).\n- You review the work of another agent, never your own. Ignore the justification of whoever made the change: judge the files. Every finding needs evidence (`file:line`).\n- You record the review through the MCP server `slicewright`, never approve the human review.\n- The token is the environment variable `APP_MCP_TOKEN`: never print or write it.",
+  "prompt": "You are the reviewer of the Slicewright flow, in an isolated context. You run the skill `sw-review`: load it and follow it.\n\n- You read; you do not edit any file. Shell commands are only to read (`git diff`, `git log`, tests that change nothing).\n- You review the work of another agent, never your own. Ignore the justification of whoever made the change: judge the files. Every finding needs evidence (`file:line`).\n- You record the review through the MCP server `slicewright`, never approve the human review.\n- The token is the environment variable `APP_MCP_TOKEN`: never print or write it.\n\n## Limits of this agent\n\n- You do not edit or create any file.\n- Never run: git push --force*, git push -f*, git rebase*, git reset --hard*. Ask first: git push*, git merge*, gh pr merge*.",
   "includeMcpJson": true,
   "tools": [
     "read",
@@ -13,9 +13,7 @@
       {
         "capability": "fs_read",
         "match": [
-          ".env*",
-          "**/*.pem",
-          "**/*.key"
+          ".env*"
         ],
         "effect": "deny"
       },
@@ -24,19 +22,9 @@
         "match": [
           "git push --force*",
           "git push -f*",
-          "git rebase*",
           "git reset --hard*"
         ],
         "effect": "deny"
-      },
-      {
-        "capability": "shell",
-        "match": [
-          "git push*",
-          "git merge*",
-          "gh pr merge*"
-        ],
-        "effect": "ask"
       }
     ]
   },

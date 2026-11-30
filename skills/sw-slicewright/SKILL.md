@@ -2,7 +2,7 @@
 name: sw-slicewright
 description: "Guide and router for Slicewright work. Use when the request is about an item, a sprint, the board or the flow and it is not clear which sw- skill fits."
 metadata:
-  kitVersion: "6.0.0"
+  kitVersion: "6.0.1"
   contractMajor: "6"
 ---
 

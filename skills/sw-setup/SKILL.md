@@ -1,28 +1,29 @@
 ---
 name: sw-setup
-description: "Sets up Slicewright in this project, from inside the client - installs the agents, merges the MCP entry, checks the token variable and the contract, picks the Spec format and writes the project's Commands section. Run once per project. Use when the person says \"set up slicewright\", \"install the agents\", \"connect this client\", \"check the connection\", or when another skill stops and names sw-setup."
+description: "Sets up Slicewright in this project, from inside the client - installs the agents, merges the project rule (Claude Code) and the MCP entry, checks the token variable and the contract, picks the Spec format and writes the project's Commands section. Run once per project. Use when the person says \"set up slicewright\", \"install the agents\", \"connect this client\", \"check the connection\", or when another skill stops and names sw-setup."
 metadata:
-  kitVersion: "6.0.0"
+  kitVersion: "6.0.1"
   contractMajor: "6"
 ---
 
 # Setup
 
-The skills are installed already (by the skills CLI). This skill installs the agents, checks the connection and prepares the repository. The agents are optional: without them `sw-review` and `sw-verify` run in the main context, with no isolation. It does not include the preamble: its first step needs a working `get_context`, which is what step 5 checks.
+The skills are installed already (by the skills CLI). This skill installs the agents, checks the connection and prepares the repository. The agents are optional: without them `sw-review` and `sw-verify` run in the main context, with no isolation. It does not include the preamble: its first step needs a working `get_context`, which is what step 6 checks.
 
 How to run: one question per message. Detect first, then ask the person to confirm what you found. Report an honest status for each step: `done`, `already there`, `skipped` or `not run`; "not run" is never "ok". Never read or show a credential.
 
 ## Steps
 
-1. Detect the client you run in (Claude Code, Codex, Gemini CLI, OpenCode or Kiro) and confirm. The files are in this skill's folder: `assets/agents/<client>/` and `assets/mcp/<client>/`.
+1. Detect the client you run in (Claude Code, Codex, Gemini CLI, OpenCode or Kiro) and confirm. The files are in this skill's folder: `assets/agents/<client>/`, `assets/mcp/<client>/` and, for Claude Code, `assets/settings/claude-code/`.
 2. Copy each file of `assets/agents/<client>/` to its place (the path inside is relative to the project root). If the target exists with other content, show the difference and ask before replacing it; never overwrite a file a person edited.
-3. Open the client's MCP file. If the `slicewright` entry is missing, merge it in and keep every other entry; if the file cannot be parsed, leave it alone and show the entry to paste. Replace `<origin>` with the server's address (ask). A production address is never accepted as the test URL.
-4. Check that `APP_MCP_TOKEN` is set: report "set" or "not set", never its value. Not set: tell the person to export it in the shell the client starts from, and mark step 5 as `not run`.
-5. Call `get_context` once. Works and the major of `contractVersion` is 6: say so. Otherwise say which: the token does not work, or the server speaks another contract and the kit tag of its major must be installed.
-6. Spec format: look for `openspec/` and `.kiro/specs/` and confirm what you find. If neither exists, ask once which to use and create the folder: run the tool's own init if it is installed, otherwise create the empty folder. If both exist, say so and leave the choice to each item.
-7. Add `.slicewright/local/` to `.gitignore`, merging: create the file if missing, keep every line, add nothing twice.
-8. Commands: read the "Commands" section of the client's instruction file. If it is missing, ask for the commands one at a time and, after a yes to the text you show, write it there, adding to the file and never replacing what is in it.
-9. Print the profile advice: `full` for `sw-develop` and the specifier (how far an agent runs alone comes from the item's Autonomy, not from the token), `read_only` for `sw-status`, the researcher, the reviewer and the verifier unless they record. Then list each step with its status.
+3. Claude Code only: the project rule. Show the `permissions.deny` entries of `assets/settings/claude-code/.claude/settings.json` and ask before writing. On yes, merge them into `permissions.deny` of `.claude/settings.json`: create the file if missing, keep every other key and entry, add nothing twice. On no, write nothing and mark the step `skipped`. If the file does not parse as JSON, leave it byte for byte as it is and show the `permissions.deny` snippet to paste. Other clients: `skipped`.
+4. Open the client's MCP file. If the `slicewright` entry is missing, merge it in and keep every other entry; if the file cannot be parsed, leave it alone and show the entry to paste. Replace `<origin>` with the server's address (ask). A production address is never accepted as the test URL.
+5. Check that `APP_MCP_TOKEN` is set: report "set" or "not set", never its value. Not set: tell the person to export it in the shell the client starts from, and mark step 6 as `not run`.
+6. Call `get_context` once. Works and the major of `contractVersion` is 6: say so. Otherwise say which: the token does not work, or the server speaks another contract and the kit tag of its major must be installed.
+7. Spec format: look for `openspec/` and `.kiro/specs/` and confirm what you find. If neither exists, ask once which to use and create the folder: run the tool's own init if it is installed, otherwise create the empty folder. If both exist, say so and leave the choice to each item.
+8. Add `.slicewright/local/` to `.gitignore`, merging: create the file if missing, keep every line, add nothing twice.
+9. Commands: read the "Commands" section of the client's instruction file. If it is missing, ask for the commands one at a time and, after a yes to the text you show, write it there, adding to the file and never replacing what is in it.
+10. Print the profile advice: `full` for `sw-develop` and the specifier (how far an agent runs alone comes from the item's Autonomy, not from the token), `read_only` for `sw-status`, the researcher, the reviewer and the verifier unless they record. Then list each step with its status.
 
 ## The project's commands
 
@@ -54,4 +55,4 @@ The Brief lives in the app; the Spec lives in the repository, on the item's bran
 
 ## Never
 
-Write, show or ask for the token; overwrite an agent file or a Commands section a person edited; accept a production URL as the test URL; call a step ok when it did not run.
+Write, show or ask for the token; overwrite an agent file or a Commands section a person edited; write the project rule without the person's yes or replace a settings file instead of merging into it; accept a production URL as the test URL; call a step ok when it did not run.

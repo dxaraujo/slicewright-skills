@@ -3,6 +3,7 @@ description: "Read-only research for the other Slicewright agents: finds what th
 mode: subagent
 permissions:
   - {"action":"edit","resource":"*","effect":"deny"}
+  - {"action":"read","resource":".env*","effect":"deny"}
   - {"action":"shell","resource":"*","effect":"deny"}
 ---
 
@@ -26,4 +27,6 @@ Read the code before you write anything about it. Facts only: no plan, no opinio
 
 ## Limits of this agent
 
+- You do not edit or create any file.
+- You do not run shell commands.
 - From the MCP server slicewright use only these tools: get_context, search_items, get_item, get_brief, get_dashboard, get_ceremony, get_sprint. Never call a writing tool.

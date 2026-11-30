@@ -2,7 +2,7 @@
 name: sw-develop
 description: "Takes a Slicewright item from Ready to its pull request, test first, task by task from the Spec's tasks.md, with a baseline, the full suite shown with its output, deviations, lessons and the archive as the last commit. Use when the person says \"develop slice-43\", \"implement this item\", \"start the item\", \"fix bug-234\", \"continue slice-43\", or a reviewer sent the item back."
 metadata:
-  kitVersion: "6.0.0"
+  kitVersion: "6.0.1"
   contractMajor: "6"
 ---
 
