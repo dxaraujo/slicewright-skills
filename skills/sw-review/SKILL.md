@@ -2,7 +2,7 @@
 name: sw-review
 description: "Independent review of a Slicewright plan or code against the Brief and the Spec, with evidence for every finding and an exact verdict line. Reads, never writes code, never reviews its own work. Use when the person says \"review slice-43\", \"review the plan\", \"check the plan\", \"is this ready for review\", \"review this pull request\", or after an item is submitted for agent review."
 metadata:
-  kitVersion: "6.1.0"
+  kitVersion: "6.2.0"
   contractMajor: "6"
 ---
 
@@ -28,6 +28,7 @@ Copy this list into your answer and tick it as you go.
 - [ ] `get_item` and `get_brief`; read the Spec of the item's branch.
 - [ ] Decide what you review: the plan (Spec and tasks, before code) or the code (the diff).
 - [ ] Judge with the plan rubric or the code rubric below, finding by finding.
+- [ ] On code: decide whether the security stage is due (see "Report and verdict").
 - [ ] Write the report and its verdict line.
 - [ ] `log_progress` with the review `evidence`, then `record_task` for your own work.
 
@@ -138,6 +139,8 @@ Verdict: back to plan
 `pass` only with no BLOCKING and no IMPORTANT open. If S3 is "environment", the line before the verdict says so.
 
 Record it with `log_progress`: `evidence {kind: plan_review | agent_review, result}` and the pull request URL, which the next step requires. `result` is `passed` only for a `pass` verdict, otherwise `failed`. Report the findings to the person in the same list. You never move the item.
+
+On code whose whole branch diff against the base, judged in every round and not only on the rework, touches dependencies (a manifest or lockfile), routes or tools, authentication or authorization, database queries, or secrets and their configuration, the security stage `sw-security-review` is due and you record no passed `agent_review`: on your fail record `failed` as above; on your pass record no `agent_review`. In both, write the `log_progress` `resume` with done "code review: pass; security stage due" or "code review: failed; security stage due" and next "sw-security-review", and say so in the line before the verdict. In doubt, the stage is due.
 
 ## Red flags: stop
 

@@ -2,7 +2,7 @@
 name: sw-setup
 description: "Sets up Slicewright in this project, from inside the client - installs the agents, merges the project rule (Claude Code) and the MCP entry, checks the token variable and the contract, picks the Spec format and writes the project's Commands section. Run once per project. Use when the person says \"set up slicewright\", \"install the agents\", \"connect this client\", \"check the connection\", or when another skill stops and names sw-setup."
 metadata:
-  kitVersion: "6.1.0"
+  kitVersion: "6.2.0"
   contractMajor: "6"
 ---
 
@@ -23,7 +23,7 @@ How to run: one question per message. Detect first, then ask the person to confi
 7. Spec format: look for `openspec/` and `.kiro/specs/` and confirm what you find. If neither exists, ask once which to use and create the folder: run the tool's own init if it is installed, otherwise create the empty folder. If both exist, say so and leave the choice to each item.
 8. Add `.slicewright/local/` to `.gitignore`, merging: create the file if missing, keep every line, add nothing twice.
 9. Commands: read the "Commands" section of the client's instruction file. If it is missing, ask for the commands one at a time and, after a yes to the text you show, write it there, adding to the file and never replacing what is in it.
-10. Print the profile advice: `full` for `sw-develop` and the specifier (how far an agent runs alone comes from the item's Autonomy, not from the token), `read_only` for `sw-status`, the researcher, the reviewer and the verifier unless they record. Then list each step with its status.
+10. Print the profile advice: `full` for `sw-develop` and the specifier (how far an agent runs alone comes from the item's Autonomy, not from the token), `read_only` for `sw-status`, the researcher, the reviewer, the verifier, the architect and the security reviewer unless they record. Then list each step with its status.
 
 ## The project's commands
 

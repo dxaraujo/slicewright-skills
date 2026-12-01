@@ -2,7 +2,7 @@
 name: sw-ceremonies
 description: "Prepares, never runs, a Slicewright sprint review or retrospective - the numbers, the cycle's lessons crossed with the team's rules, reserve against consumed. Use when the person says \"prepare the review\", \"prepare the retro\", \"numbers for the sprint review\", \"lessons of the sprint\"."
 metadata:
-  kitVersion: "6.1.0"
+  kitVersion: "6.2.0"
   contractMajor: "6"
 ---
 

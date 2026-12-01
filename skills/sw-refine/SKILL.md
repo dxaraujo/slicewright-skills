@@ -2,7 +2,7 @@
 name: sw-refine
 description: "Refines an accepted Slicewright Slice or Bug into a Brief a person can approve - Rules, Scenarios (Given, When, Then, with real values), Constraints and Questions - by interview and research, with Example Mapping for sizes M and L. Use when the person says \"refine slice-43\", \"detail this item\", \"write the scenarios\", \"what are the rules of this bug\", or an item is Accepted and not yet Ready."
 metadata:
-  kitVersion: "6.1.0"
+  kitVersion: "6.2.0"
   contractMajor: "6"
 ---
 

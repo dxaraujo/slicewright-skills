@@ -2,7 +2,7 @@
 name: sw-plan
 description: "Writes the Spec of a non-Trivial Slicewright item in the repository, before any code - a full Spec with an approval stop on Standard, a Quick Spec on Fast, a bugfix Spec on a Bug - with decisions, a done-criteria table and tasks that are test first, one per behaviour. Also replans an approved plan that no longer serves. Use when the person says \"plan slice-43\", \"write the spec\", \"make the tasks\", \"replan slice-43\", \"the plan changed\", or when sw-develop finds no Spec folder."
 metadata:
-  kitVersion: "6.1.0"
+  kitVersion: "6.2.0"
   contractMajor: "6"
 ---
 
