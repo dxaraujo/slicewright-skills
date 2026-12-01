@@ -2,15 +2,15 @@
 name: sw-pitch
 description: "Shapes a Slicewright Epic into a one-page pitch of five parts - problem, appetite, solution sketch, rabbit holes with no-gos, and out of scope - by interview and research, for Product to bet on. Use when the person says \"pitch this epic\", \"shape the epic\", \"write the pitch\", or an Epic is Accepted and needs a bet."
 metadata:
-  kitVersion: "6.6.0"
-  contractMajor: "6"
+  kitVersion: "7.0.0"
+  contractMajor: "7"
 ---
 
 # Pitch
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.

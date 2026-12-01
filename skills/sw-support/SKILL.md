@@ -2,15 +2,15 @@
 name: sw-support
 description: "Helps a person attend a Slicewright Request - accept it, work it, conclude it - while the person decides and acts. Use when the person says \"attend this request\", \"support request-12\", \"help me answer this\", or an item of type Request needs work."
 metadata:
-  kitVersion: "6.6.0"
-  contractMajor: "6"
+  kitVersion: "7.0.0"
+  contractMajor: "7"
 ---
 
 # Support
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -24,7 +24,7 @@ The work is the person's and you only help. You propose, research and write note
 
 ## Steps
 
-1. `get_item`. Accept a new Request with `accept` (`complete_transition`) only when the person has given its track.
+1. `get_item`. Accept a new Request with `accept` (`complete_transition`) only when the person has chosen its type (a request has no size).
 2. `attend` (Accepted to In progress); `update_item_state` for the assignee; `log_progress` as you work.
 3. Research the code and the item (`_research`) to help the person find the cause or the answer, with `file:line`.
 4. Say what you found and what you suggest. The person answers the customer, not you.

@@ -2,15 +2,15 @@
 name: sw-refine
 description: "Refines an accepted Slicewright Feature or Bug into a Brief a person can approve - Rules, Scenarios (Given, When, Then, with real values), Constraints and Questions - by interview and research, with Example Mapping for sizes M and L. Use when the person says \"refine feature-43\", \"detail this item\", \"write the scenarios\", \"what are the rules of this bug\", or an item is Accepted and not yet Ready."
 metadata:
-  kitVersion: "6.6.0"
-  contractMajor: "6"
+  kitVersion: "7.0.0"
+  contractMajor: "7"
 ---
 
 # Refine
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -34,7 +34,7 @@ Copy this list into your answer and tick it as you go.
 - [ ] Example Mapping, for M and L.
 - [ ] Write the Brief with `update_brief` (`add`).
 - [ ] Size and splitting.
-- [ ] Show the whole Brief, ask for approval, then `refine_to_ready`.
+- [ ] Show the whole Brief, say that the plan comes next, then hand over to `sw-plan`.
 - [ ] `record_task` finish and `log_progress`.
 
 ## The similar current requirement
@@ -80,11 +80,15 @@ Many question cards, or a rule with no example, mean the item is not ready. Say 
 
 ## Approval
 
-When the Brief is complete, show it whole and ask for approval. `refine_to_ready` (Accepted to Ready) with `complete_transition` only after the person approved the Brief; `get_item` says whether its gates pass. A gate that is `pending` needs a person: stop and tell them.
+When the Brief is complete, show it whole and hand over to `sw-plan`: the item is in Accepted, the plan is written and declared there, and the person approves the Brief and the plan together (one approval). Only then `refine_to_ready` (Accepted to Ready) with `complete_transition`; `get_item` says whether its gates pass, the Definition of ready included, which blocks. A gate that is `pending` needs a person: stop and tell them. A task has no Brief and no refinement: it goes from New to Ready at triage.
 
 ## Approvals are the person's
 
-Never approve for a person. Show what is to be approved (read it first), ask in this session, and only after the person's yes call `record_approval` with their words in `personSaid` and the revision they saw. Never from an earlier session, never on your own judgment, never a gate you edited. A refused role or a `pending` result: stop and tell them.
+Never approve for a person. Show what is to be approved (read it first), ask in this session, and only after the person's yes call `record_approval` with their words in `personSaid` and the revisions they saw. Never from an earlier session, never on your own judgment, never a gate you edited. A refused role or a `pending` result: stop and tell them.
+
+- **The Brief and the plan of a feature or a bug are one approval.** Read `get_brief`, show its summary (the Brief revision, the plan revision and its path, what is approved and what is missing), and after her yes send `briefRev` and `planRev`. `approve.no_plan`: no plan is declared yet, so call `sw-plan` first. A refusal as out of date (`stale.revision`) means the Brief or the plan moved: read it again and show it again.
+- **The human review of the pull request.** Ask her, in her language, "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, then merge. Her approval or her merge on the host is her review too: say it, merge or read the merge, and record the `merged` evidence.
+- **Cancel**: an agent's `update_item_state` `cancel` needs her words in `personSaid`; without them it waits for her on the web.
 
 ## The interview
 
@@ -115,11 +119,11 @@ The Brief lives in the app; the Spec lives in the repository, on the item's bran
 
 - **Format**: `openspec/` means OpenSpec; `.kiro/specs/` means Kiro. If both exist, ask the person which one this item uses, once. If neither exists, stop and name `sw-setup`, which asks once and creates the folder.
 - **Folder**: named by the item, `feature-43` or `bug-234`: `openspec/changes/feature-43/` or `.kiro/specs/feature-43/`.
-- **Files by track**:
-  - Standard: Kiro `requirements.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, `specs/<capability>/spec.md`, `design.md`, `tasks.md`.
-  - Fast, a feature: the same in one pass, with no `design.md` review (Kiro) or the decisions closing `proposal.md` and no `design.md` (OpenSpec).
+- **Files by type**: the type of the item decides them.
+  - Feature: Kiro `requirements.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, `specs/<capability>/spec.md`, `design.md`, `tasks.md`.
   - Bug: Kiro `bugfix.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, a MODIFIED delta, `tasks.md`.
-  - Trivial: no folder; everything is in the pull request.
+  - Task: no folder; everything is in the pull request.
+  - An Epic and a Request have no Spec.
   - A section with nothing to say reads "Not applicable."
 - **Criteria**: Kiro, EARS numbered `N.M`, each ending with its Scenario code: `1.1 WHEN <trigger>, THEN the <system> SHALL <visible result> (SC-01)`. OpenSpec: `## ADDED`, `## MODIFIED` (the whole new text) or `## REMOVED Requirements`, each `### Requirement:` with a `#### Scenario: SC-01 <title>` using WHEN and THEN. Every Scenario of the Brief appears once, with its code and values.
 - **`tasks.md`**: one task per behaviour, test first, with its done command and Scenario code; the last task is the full suite. Take the next unticked task and tick it in the commit that does it. Rework adds `[R1]`, `[R2]`.

@@ -2,15 +2,15 @@
 name: sw-review
 description: "Independent review of a Slicewright plan or code against the Brief and the Spec, with evidence for every finding and an exact verdict line. Reads, never writes code, never reviews its own work. Use when the person says \"review feature-43\", \"review the plan\", \"check the plan\", \"is this ready for review\", \"review this pull request\", or after an item is submitted for agent review."
 metadata:
-  kitVersion: "6.6.0"
-  contractMajor: "6"
+  kitVersion: "7.0.0"
+  contractMajor: "7"
 ---
 
 # Review
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -110,11 +110,11 @@ The Brief lives in the app; the Spec lives in the repository, on the item's bran
 
 - **Format**: `openspec/` means OpenSpec; `.kiro/specs/` means Kiro. If both exist, ask the person which one this item uses, once. If neither exists, stop and name `sw-setup`, which asks once and creates the folder.
 - **Folder**: named by the item, `feature-43` or `bug-234`: `openspec/changes/feature-43/` or `.kiro/specs/feature-43/`.
-- **Files by track**:
-  - Standard: Kiro `requirements.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, `specs/<capability>/spec.md`, `design.md`, `tasks.md`.
-  - Fast, a feature: the same in one pass, with no `design.md` review (Kiro) or the decisions closing `proposal.md` and no `design.md` (OpenSpec).
+- **Files by type**: the type of the item decides them.
+  - Feature: Kiro `requirements.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, `specs/<capability>/spec.md`, `design.md`, `tasks.md`.
   - Bug: Kiro `bugfix.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, a MODIFIED delta, `tasks.md`.
-  - Trivial: no folder; everything is in the pull request.
+  - Task: no folder; everything is in the pull request.
+  - An Epic and a Request have no Spec.
   - A section with nothing to say reads "Not applicable."
 - **Criteria**: Kiro, EARS numbered `N.M`, each ending with its Scenario code: `1.1 WHEN <trigger>, THEN the <system> SHALL <visible result> (SC-01)`. OpenSpec: `## ADDED`, `## MODIFIED` (the whole new text) or `## REMOVED Requirements`, each `### Requirement:` with a `#### Scenario: SC-01 <title>` using WHEN and THEN. Every Scenario of the Brief appears once, with its code and values.
 - **`tasks.md`**: one task per behaviour, test first, with its done command and Scenario code; the last task is the full suite. Take the next unticked task and tick it in the commit that does it. Rework adds `[R1]`, `[R2]`.
@@ -138,7 +138,7 @@ Verdict: back to plan
 
 `pass` only with no BLOCKING and no IMPORTANT open. If S3 is "environment", the line before the verdict says so.
 
-Record it with `log_progress`: `evidence {kind: plan_review | agent_review, result}` and the pull request URL, which the next step requires. `result` is `passed` only for a `pass` verdict, otherwise `failed`. Report the findings to the person in the same list. You never move the item.
+On code, record it with `log_progress`: `evidence {kind: agent_review, result}` and the pull request URL, which the next step requires. `result` is `passed` only for a `pass` verdict, otherwise `failed`. A plan review records no evidence: its verdict stays in the session, before the person approves the Brief and the plan. Report the findings to the person in the same list. You never move the item.
 
 On code whose whole branch diff against the base, judged in every round and not only on the rework, touches dependencies (a manifest or lockfile), routes or tools, authentication or authorization, database queries, or secrets and their configuration, the security stage `sw-security-review` is due and you record no passed `agent_review`: on your pass record no `agent_review` and write the `log_progress` `resume` with done "code review: pass; security stage due" and next "sw-security-review"; say so in the line before the verdict, and in doubt, the stage is due; on your fail record `failed` as above and write the `resume` with done "code review: failed" and next "send_back to the developer after the person's yes": the item goes back to the developer by `send_back` after the person's yes, never to the security stage.
 

@@ -2,15 +2,15 @@
 name: sw-orchestrate
 description: "Runs several Slicewright items in autopilot at once, each in its own worktree, in rounds that share no area and respect the dependencies between items, stopping only the item that waits for the person. Use when the person says \"run several items\", \"orchestrate\", \"run the Ready items in parallel\", \"continue the orchestration\"."
 metadata:
-  kitVersion: "6.6.0"
-  contractMajor: "6"
+  kitVersion: "7.0.0"
+  contractMajor: "7"
 ---
 
 # Orchestrate
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -57,7 +57,7 @@ In any autonomy, an item stops when `get_item` shows a gate `pending` or one tha
 - tell the person "<item> waits for you: <what>", in the person's language, with the gate's `nextAction`;
 - go on with the other items;
 - list every item that waits for her each time you pass;
-- never approve, push, merge or move an item without her yes in this session. After her yes, push the item's branch, or record the approval of kind `plan` or `pull_request` with `record_approval`, quoting her.
+- never approve, push, merge or move an item without her yes in this session. After her yes, push the item's branch, or record the approval of kind `pull_request` with `record_approval`, quoting her, or merge the pull request on the host. Her approval or merge on the host counts as her review.
 
 ## Who works on each item
 
@@ -65,7 +65,7 @@ Read the gates first (Stops). Only an item no person's gate holds goes to a skil
 
 | Role of the status | Skill (agent) |
 |---|---|
-| Developer agent | `sw-develop` (`sw-developer`), which calls `sw-plan` when there is no Spec |
+| Developer agent | `sw-develop` (`sw-developer`), only for an item in Ready; an item in Accepted waits for its plan (`sw-plan`) and for her yes |
 | Reviewer agent | `sw-review` (`sw-reviewer`) first; then read the latest resume and evidence with `get_item` include execution, evidence and tasks. A current "code review: pass; security stage due" (newer than the latest Coding task, as `sw-security-review` checks) goes to `sw-security-review` (`sw-security`) before `sw-verify` (`sw-verifier`); a passed review goes to `sw-verify`. On a failed `agent_review` or "security stage: failed", stop the item for the person (Stops) and `send_back` it to the developer after her yes |
 
 Each hand-over names the item, the autonomy autopilot and the absolute path of the worktree. Without the agents installed, run the step here, one item at a time.
@@ -75,7 +75,7 @@ Each hand-over names the item, the autonomy autopilot and the absolute path of t
 An item is finished when its human review is approved and only the merge is left. List the finished items with their pull requests, in dependency order, then backlog order, and ask once: one yes may merge several, so the project's own delivery runs once after them. On her yes, for each item in that order:
 
 1. Read it with `get_item`, and the pull request's state on the host; skip an item already Done.
-2. Call `record_approval` of kind `pull_request` with her words, unless the independence gate of `merge` already passes.
+2. Call `record_approval` of kind `pull_request` with her words ("o PR está aprovado?"), unless her approval or merge on the host already met the human review gate of `merge`.
 3. Read `get_item` again; stop before the host merge if a gate of `merge` other than the evidence is blocked, and tell her its `nextAction`.
 4. Unless the pull request is merged already, merge on the host.
 5. Call `complete_transition` `merge` with the `merged` evidence and the pull request's link.
@@ -98,7 +98,11 @@ The state of the orchestration lives in the app: write no queue, round or state 
 
 ## Approvals are the person's
 
-Never approve for a person. Show what is to be approved (read it first), ask in this session, and only after the person's yes call `record_approval` with their words in `personSaid` and the revision they saw. Never from an earlier session, never on your own judgment, never a gate you edited. A refused role or a `pending` result: stop and tell them.
+Never approve for a person. Show what is to be approved (read it first), ask in this session, and only after the person's yes call `record_approval` with their words in `personSaid` and the revisions they saw. Never from an earlier session, never on your own judgment, never a gate you edited. A refused role or a `pending` result: stop and tell them.
+
+- **The Brief and the plan of a feature or a bug are one approval.** Read `get_brief`, show its summary (the Brief revision, the plan revision and its path, what is approved and what is missing), and after her yes send `briefRev` and `planRev`. `approve.no_plan`: no plan is declared yet, so call `sw-plan` first. A refusal as out of date (`stale.revision`) means the Brief or the plan moved: read it again and show it again.
+- **The human review of the pull request.** Ask her, in her language, "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, then merge. Her approval or her merge on the host is her review too: say it, merge or read the merge, and record the `merged` evidence.
+- **Cancel**: an agent's `update_item_state` `cancel` needs her words in `personSaid`; without them it waits for her on the web.
 
 ## Never
 

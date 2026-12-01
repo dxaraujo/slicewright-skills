@@ -2,15 +2,15 @@
 name: sw-security-review
 description: "Independent security review of a Slicewright item's change or of the whole project - known vulnerabilities (CVE, GHSA) of the dependencies and other artifacts, secrets in the code and the git history, authorization and input validation of every route or tool, common attacks by OWASP - with evidence for every finding and an exact verdict line. Reads, never edits. Use when the code review says \"security stage due\", or the person says \"security review\", \"review the security of feature-43\", \"audit the project's security\", \"check for CVEs\"."
 metadata:
-  kitVersion: "6.6.0"
-  contractMajor: "6"
+  kitVersion: "7.0.0"
+  contractMajor: "7"
 ---
 
 # Security review
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.

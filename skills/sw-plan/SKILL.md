@@ -1,16 +1,16 @@
 ---
 name: sw-plan
-description: "Writes the Spec of a non-Trivial Slicewright item in the repository, before any code - a full Spec with an approval stop on Standard, a Quick Spec on Fast, a bugfix Spec on a Bug - with decisions, a done-criteria table and tasks that are test first, one per behaviour. Also replans an approved plan that no longer serves. Use when the person says \"plan feature-43\", \"write the spec\", \"make the tasks\", \"replan feature-43\", \"the plan changed\", or when sw-develop finds no Spec folder."
+description: "Writes the Spec of a Slicewright Feature or Bug in the repository while it is Accepted, before any code - a full Spec for a feature, a bugfix Spec for a bug - commits it on the item's branch, declares it as the plan and asks the one approval of the Brief and the plan, with decisions, a done-criteria table and tasks that are test first, one per behaviour. Also replans a plan that no longer serves. Use when the person says \"plan feature-43\", \"write the spec\", \"make the tasks\", \"replan feature-43\", \"the plan changed\", or an item in Accepted has its Brief and no plan yet."
 metadata:
-  kitVersion: "6.6.0"
-  contractMajor: "6"
+  kitVersion: "7.0.0"
+  contractMajor: "7"
 ---
 
 # Plan
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -20,21 +20,22 @@ metadata:
 7. A write that fails (an MCP call or a file) is said to the person and stops the phase. Never go on as if it were recorded.
 8. If what this skill needs from an earlier phase is missing (a Brief, a Spec, a plan, a branch), name the skill that produces it and stop.
 
-The Brief is what and why, and lives in the app. The Spec is how, and lives in the repository on the item's branch. You write the Spec; the tasks you write drive `sw-develop`. The steps live in `tasks.md`, never in the app: the app has one Coding Task.
+The Brief is what and why, and lives in the app. The Spec is how, and lives in the repository on the item's branch. You write the Spec, commit it, and declare it to the app as the plan; the person then approves the Brief and the plan together. The tasks you write drive `sw-develop`. The steps live in `tasks.md`, never in the app: the app has one Coding Task.
 
 ## Steps
 
 Copy this list into your answer and tick it as you go.
 
-- [ ] `get_item` and `get_brief`: track, type, size, Rules, Scenarios (`SC-01`), Constraints. Read the Brief again if a person may have changed it.
-- [ ] Track: Trivial has no Spec, say so and stop. Larger than L: stop and offer to make it an Epic (the person decides).
+- [ ] `get_item` and `get_brief`: type, size, Rules, Scenarios (`SC-01`), Constraints. Read the Brief again if a person may have changed it.
+- [ ] Type: a feature or a bug in Accepted, after `sw-refine`. A task has no Spec (everything is in the pull request): say so and stop. Larger than L: stop and offer to make it an Epic (the person decides).
 - [ ] Format and folder (below).
 - [ ] Hints from the person, then research.
 - [ ] Decisions with alternatives.
-- [ ] The Spec files of the track.
+- [ ] The Spec files of the type.
 - [ ] Validation.
+- [ ] Commit the Spec on the item's branch and declare the plan.
 - [ ] Offer the plan review, then `record_task` and `log_progress`.
-- [ ] Standard only: approval.
+- [ ] The one approval of the Brief and the plan.
 
 ## The Spec in the repository
 
@@ -42,11 +43,11 @@ The Brief lives in the app; the Spec lives in the repository, on the item's bran
 
 - **Format**: `openspec/` means OpenSpec; `.kiro/specs/` means Kiro. If both exist, ask the person which one this item uses, once. If neither exists, stop and name `sw-setup`, which asks once and creates the folder.
 - **Folder**: named by the item, `feature-43` or `bug-234`: `openspec/changes/feature-43/` or `.kiro/specs/feature-43/`.
-- **Files by track**:
-  - Standard: Kiro `requirements.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, `specs/<capability>/spec.md`, `design.md`, `tasks.md`.
-  - Fast, a feature: the same in one pass, with no `design.md` review (Kiro) or the decisions closing `proposal.md` and no `design.md` (OpenSpec).
+- **Files by type**: the type of the item decides them.
+  - Feature: Kiro `requirements.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, `specs/<capability>/spec.md`, `design.md`, `tasks.md`.
   - Bug: Kiro `bugfix.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, a MODIFIED delta, `tasks.md`.
-  - Trivial: no folder; everything is in the pull request.
+  - Task: no folder; everything is in the pull request.
+  - An Epic and a Request have no Spec.
   - A section with nothing to say reads "Not applicable."
 - **Criteria**: Kiro, EARS numbered `N.M`, each ending with its Scenario code: `1.1 WHEN <trigger>, THEN the <system> SHALL <visible result> (SC-01)`. OpenSpec: `## ADDED`, `## MODIFIED` (the whole new text) or `## REMOVED Requirements`, each `### Requirement:` with a `#### Scenario: SC-01 <title>` using WHEN and THEN. Every Scenario of the Brief appears once, with its code and values.
 - **`tasks.md`**: one task per behaviour, test first, with its done command and Scenario code; the last task is the full suite. Take the next unticked task and tick it in the commit that does it. Rework adds `[R1]`, `[R2]`.
@@ -85,7 +86,7 @@ Read the code before you write anything about it. Facts only: no plan, no opinio
   |---|---|---|---|
 
   No graph of parallel waves.
-- Standard writes the full Spec. Fast writes the Quick Spec in one pass: proposal, criteria and tasks, with the technical decisions closing the proposal on OpenSpec. A Bug writes `bugfix.md` (Current behaviour, Expected behaviour, Unchanged behaviour). Kiro on Standard goes one part at a time, asking "review now?" between them.
+- A feature writes the full Spec; a bug writes the bugfix Spec (Kiro `bugfix.md`: Current behaviour, Expected behaviour, Unchanged behaviour; OpenSpec: `proposal.md`, a MODIFIED delta, `tasks.md`). Kiro goes one part at a time, asking "review now?" between them.
 - Stay inside the Brief's scope and Constraints. The plan is short enough for one sitting.
 
 ## Tasks
@@ -95,16 +96,21 @@ Read the code before you write anything about it. Facts only: no plan, no opinio
 - A preparatory refactor is its own task. The last task is the full suite.
 - Every component in `design.md` appears in a task and every task traces to a component or a Scenario.
 
-## Validate, then review and approve
+## Validate, declare, review and approve
 
 - OpenSpec: `openspec validate <item> --strict`. Fix what it says and run again; never skip it. Kiro: check the plan against the rubric of `sw-review` (P1 to P8) yourself and say so.
-- Offer the plan review: `sw-review`, plan rubric, before the approval. It runs apart from you; you never review your own plan.
+- Commit the Spec on the item's branch. Declare it: `log_progress` `plan` with `digest` the git tree hash of the Spec folder (`git rev-parse HEAD:openspec/changes/feature-43`) and `path` the folder. The server raises the plan revision only when the digest differs, so declaring the same Spec again changes nothing.
+- Offer the plan review: `sw-review`, plan rubric, before the approval. It runs apart from you; you never review your own plan. Its verdict stays in the session: the app records no plan review.
 - `record_task` (specification) with the Spec's location and `log_progress` with the resume point.
-- Standard: show the Spec, read it first, and ask for approval. Fast and Bug: the plan ends here and `sw-develop` goes on, with no stop.
+- Then ask the one approval of the Brief and the plan (below). After it is recorded, and when `get_item` says its gates pass, `refine_to_ready` with `complete_transition` takes the item to Ready. `sw-develop` starts only from Ready.
 
 ## Approvals are the person's
 
-Never approve for a person. Show what is to be approved (read it first), ask in this session, and only after the person's yes call `record_approval` with their words in `personSaid` and the revision they saw. Never from an earlier session, never on your own judgment, never a gate you edited. A refused role or a `pending` result: stop and tell them.
+Never approve for a person. Show what is to be approved (read it first), ask in this session, and only after the person's yes call `record_approval` with their words in `personSaid` and the revisions they saw. Never from an earlier session, never on your own judgment, never a gate you edited. A refused role or a `pending` result: stop and tell them.
+
+- **The Brief and the plan of a feature or a bug are one approval.** Read `get_brief`, show its summary (the Brief revision, the plan revision and its path, what is approved and what is missing), and after her yes send `briefRev` and `planRev`. `approve.no_plan`: no plan is declared yet, so call `sw-plan` first. A refusal as out of date (`stale.revision`) means the Brief or the plan moved: read it again and show it again.
+- **The human review of the pull request.** Ask her, in her language, "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, then merge. Her approval or her merge on the host is her review too: say it, merge or read the merge, and record the `merged` evidence.
+- **Cancel**: an agent's `update_item_state` `cancel` needs her words in `personSaid`; without them it waits for her on the web.
 
 ## Replan mode
 
@@ -113,7 +119,7 @@ When the approved plan no longer serves (an architectural deviation, a review "b
 - Read the Spec as it stands and the reason. Change only what changed.
 - Add tasks; edit a task not yet started. Never untick a done task and never rewrite one that has a commit: the correction is a new task.
 - Record why with `log_progress` `deviations`, `type: plan`, what changed and what it replaces.
-- Validate again, offer the plan review, and on Standard ask the approval again: the old one does not cover the new plan.
+- Commit, validate again, declare the plan again (a new digest raises the plan revision, and the old approval is out of date), offer the plan review, and ask the one approval again: the old one does not cover the new plan.
 
 ## Red flags: stop
 
@@ -126,4 +132,4 @@ When the approved plan no longer serves (an architectural deviation, a review "b
 
 ## Never
 
-Write code or tests; start `sw-develop` on Standard before the person approves; approve for a person; invent a rule, value or actor; create an ADR folder; untick a done task.
+Write code or tests; start `sw-develop` before the person approves the Brief and the plan; approve for a person; invent a rule, value or actor; create an ADR folder; untick a done task.

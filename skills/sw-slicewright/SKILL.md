@@ -2,15 +2,15 @@
 name: sw-slicewright
 description: "Guide and router for Slicewright work. Use when the request is about an item, a sprint, the board or the flow and it is not clear which sw- skill fits."
 metadata:
-  kitVersion: "6.6.0"
-  contractMajor: "6"
+  kitVersion: "7.0.0"
+  contractMajor: "7"
 ---
 
 # Slicewright router
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -33,7 +33,7 @@ Before acting, ask the person which flow they want, with your recommendation fro
 | Shape an Epic into a pitch | `sw-pitch` |
 | Write the PRD of an Epic | `sw-prd` |
 | Cut an Epic into slices | `sw-slice` |
-| Plan a Standard-track item | `sw-plan` |
+| Plan a feature or a bug (the Spec, declared and approved with the Brief) | `sw-plan` |
 | Build an item to the pull request | `sw-develop` |
 | Run several Ready items at once, each in its worktree | `sw-orchestrate` |
 | Review a plan or code independently | `sw-review` |

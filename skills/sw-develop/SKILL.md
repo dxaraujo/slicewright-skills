@@ -2,15 +2,15 @@
 name: sw-develop
 description: "Takes a Slicewright item from Ready to its pull request, test first, task by task from the Spec's tasks.md, with a baseline, the full suite shown with its output, deviations, lessons and the archive as the last commit. Use when the person says \"develop feature-43\", \"implement this item\", \"start the item\", \"fix bug-234\", \"continue feature-43\", or a reviewer sent the item back."
 metadata:
-  kitVersion: "6.6.0"
-  contractMajor: "6"
+  kitVersion: "7.0.0"
+  contractMajor: "7"
 ---
 
 # Develop
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -26,7 +26,7 @@ Copy this list into your answer and tick it as you go.
 
 - [ ] `get_item` with `include` execution: the resume point says where to continue. Ready: `start_transition`, then `complete_transition` `start` when `get_item` marks it two-phase. `held_by_other`: stop and tell the person.
 - [ ] Read the Brief (`get_brief`), the Spec (`tasks.md` first) and the code the item touches.
-- [ ] Propose size, track and autonomy together, each with a recommendation; the person confirms; `update_item_state` sets `assigneeId` and `size`.
+- [ ] Propose the autonomy and the assignee, each with a recommendation; the person confirms; `update_item_state` sets `assigneeId` (the size was set at triage).
 - [ ] Branch (or worktree) ready.
 - [ ] Baseline.
 - [ ] Tasks, each red / green / refactor / commit.
@@ -36,7 +36,7 @@ Copy this list into your answer and tick it as you go.
 
 ## Start
 
-- The track is Trivial, Fast or Standard. A Feature with affected requirements is never Trivial. A size over L: offer an Epic instead.
+- Start only from Ready: a feature or a bug is Ready once the person approved its Brief and plan, a task is Ready from triage and needs no Spec. You never declare a plan here: ticking tasks must not make the approval out of date. A size over L: offer an Epic instead.
 - Autonomy is one of the workflow's three keys, chosen at `start`:
   - manual: stop after each task, show it, continue only on the person's yes;
   - supervised: go task to task; stop at a deviation that needs a decision, when stuck, and before any push;
@@ -76,7 +76,7 @@ Each case goes in `log_progress.deviations` as `{type, description}`.
 | A rule with no decision | a Question in the Brief (`update_brief`); only that task waits |
 | Approved Brief text must change | stop; the person who owns the Brief changes it |
 | Architectural or irreversible | call the skill `sw-design` (agent `sw-architect`) and show the person what it returns; stop and ask the person |
-| The approved plan no longer serves | `type: plan`; call `sw-plan` in replan mode |
+| The approved plan no longer serves | `type: plan`; call `sw-plan` in replan mode (it declares the plan again, and the person approves again) |
 
 ## Stuck
 
@@ -120,11 +120,11 @@ The Brief lives in the app; the Spec lives in the repository, on the item's bran
 
 - **Format**: `openspec/` means OpenSpec; `.kiro/specs/` means Kiro. If both exist, ask the person which one this item uses, once. If neither exists, stop and name `sw-setup`, which asks once and creates the folder.
 - **Folder**: named by the item, `feature-43` or `bug-234`: `openspec/changes/feature-43/` or `.kiro/specs/feature-43/`.
-- **Files by track**:
-  - Standard: Kiro `requirements.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, `specs/<capability>/spec.md`, `design.md`, `tasks.md`.
-  - Fast, a feature: the same in one pass, with no `design.md` review (Kiro) or the decisions closing `proposal.md` and no `design.md` (OpenSpec).
+- **Files by type**: the type of the item decides them.
+  - Feature: Kiro `requirements.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, `specs/<capability>/spec.md`, `design.md`, `tasks.md`.
   - Bug: Kiro `bugfix.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, a MODIFIED delta, `tasks.md`.
-  - Trivial: no folder; everything is in the pull request.
+  - Task: no folder; everything is in the pull request.
+  - An Epic and a Request have no Spec.
   - A section with nothing to say reads "Not applicable."
 - **Criteria**: Kiro, EARS numbered `N.M`, each ending with its Scenario code: `1.1 WHEN <trigger>, THEN the <system> SHALL <visible result> (SC-01)`. OpenSpec: `## ADDED`, `## MODIFIED` (the whole new text) or `## REMOVED Requirements`, each `### Requirement:` with a `#### Scenario: SC-01 <title>` using WHEN and THEN. Every Scenario of the Brief appears once, with its code and values.
 - **`tasks.md`**: one task per behaviour, test first, with its done command and Scenario code; the last task is the full suite. Take the next unticked task and tick it in the commit that does it. Rework adds `[R1]`, `[R2]`.
@@ -150,4 +150,4 @@ The Brief lives in the app; the Spec lives in the repository, on the item's bran
 
 ## Never
 
-Approve the plan; touch a test to make it pass; push or merge without the person's yes; declare evidence you did not run; rebase.
+Approve the Brief or the plan; declare a plan; touch a test to make it pass; push or merge without the person's yes; declare evidence you did not run; rebase.

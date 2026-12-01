@@ -1,16 +1,16 @@
 ---
 name: sw-triage
-description: "Registers a new work item in Slicewright with the minimal fields of its kind, checks for duplicates, and proposes a type and track for a person to confirm. Use when something should be tracked: an idea, a bug, a request, \"register this\", \"open an item for\"."
+description: "Registers a new work item in Slicewright with the minimal fields of its kind, checks for duplicates, and proposes a type and a size for a person to confirm. Use when something should be tracked: an idea, a bug, a request, \"register this\", \"open an item for\"."
 metadata:
-  kitVersion: "6.6.0"
-  contractMajor: "6"
+  kitVersion: "7.0.0"
+  contractMajor: "7"
 ---
 
 # Triage
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (6). If they differ, stop with one line: "This kit is for contract 6.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -25,9 +25,9 @@ metadata:
 1. Call `search_items` with the words of the title to find a duplicate. If an open one exists, tell the person and stop. If it is a closed item, go on and create a new one that cites its origin (`derivedFrom`).
 2. Gather the minimal fields in one round, with a recommendation for each, so that "yes" accepts all (below).
 3. Write a title and a description in the person's words and who asked. Never put customer data in a title or description.
-4. Call `create_items`. The item is born without a type, in New: you never choose the type or the track. Creating items needs the operator's yes; on an item whose Autonomy is autopilot do not call it: record the suggestion as a deviation or a Question for a person to decide.
+4. Call `create_items`. The item is born without a type, in New: you never choose the type or the size. Creating items needs the operator's yes; on an item whose Autonomy is autopilot do not call it: record the suggestion as a deviation or a Question for a person to decide.
 5. Read it back with `get_item` and tell the person its reference.
-6. Propose, in words, the type (epic, feature, bug, task or request) and the track you would suggest, with the reason. A person triages: they accept it on the web.
+6. Propose, in words, the type (epic, feature, bug, task or request) and, for a feature, a bug or a task, the size (S, M or L) you would suggest, with the reason; an epic and a request have none. The type decides the flow: a task goes from New straight to Ready, a feature or a bug is refined, planned and approved first. A person triages: they accept it on the web.
 
 ## Minimal fields
 
@@ -40,4 +40,4 @@ Ask only for what is missing. A field the person does not know is written as unk
 
 ## Never
 
-Set the type or the track; create items without the operator's yes; put customer data in an item; drop a duplicate of a closed item without citing it.
+Set the type or the size; create items without the operator's yes; put customer data in an item; drop a duplicate of a closed item without citing it.
