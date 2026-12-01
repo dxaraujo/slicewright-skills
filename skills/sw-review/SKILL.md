@@ -2,7 +2,7 @@
 name: sw-review
 description: "Independent review of a Slicewright plan or code against the Brief and the Spec, with evidence for every finding and an exact verdict line. Reads, never writes code, never reviews its own work. Use when the person says \"review slice-43\", \"review the plan\", \"check the plan\", \"is this ready for review\", \"review this pull request\", or after an item is submitted for agent review."
 metadata:
-  kitVersion: "6.2.0"
+  kitVersion: "6.5.0"
   contractMajor: "6"
 ---
 
@@ -140,7 +140,7 @@ Verdict: back to plan
 
 Record it with `log_progress`: `evidence {kind: plan_review | agent_review, result}` and the pull request URL, which the next step requires. `result` is `passed` only for a `pass` verdict, otherwise `failed`. Report the findings to the person in the same list. You never move the item.
 
-On code whose whole branch diff against the base, judged in every round and not only on the rework, touches dependencies (a manifest or lockfile), routes or tools, authentication or authorization, database queries, or secrets and their configuration, the security stage `sw-security-review` is due and you record no passed `agent_review`: on your fail record `failed` as above; on your pass record no `agent_review`. In both, write the `log_progress` `resume` with done "code review: pass; security stage due" or "code review: failed; security stage due" and next "sw-security-review", and say so in the line before the verdict. In doubt, the stage is due.
+On code whose whole branch diff against the base, judged in every round and not only on the rework, touches dependencies (a manifest or lockfile), routes or tools, authentication or authorization, database queries, or secrets and their configuration, the security stage `sw-security-review` is due and you record no passed `agent_review`: on your pass record no `agent_review` and write the `log_progress` `resume` with done "code review: pass; security stage due" and next "sw-security-review"; say so in the line before the verdict, and in doubt, the stage is due; on your fail record `failed` as above and write the `resume` with done "code review: failed" and next "send_back to the developer after the person's yes": the item goes back to the developer by `send_back` after the person's yes, never to the security stage.
 
 ## Red flags: stop
 

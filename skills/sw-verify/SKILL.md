@@ -2,7 +2,7 @@
 name: sw-verify
 description: "Verifies a Slicewright item as a real user would, one script per Scenario run against the running app, with expected against obtained recorded, then opens the pull request or sends the item back. Also runs a person-led acceptance run on the branch. Use when the person says \"verify slice-43\", \"run the scenarios\", \"check it works\", \"acceptance run for slice-43\", or after the agent review passed."
 metadata:
-  kitVersion: "6.2.0"
+  kitVersion: "6.5.0"
   contractMajor: "6"
 ---
 
@@ -26,7 +26,7 @@ A green test proves the code does what the test says. Verification proves the sy
 
 Copy this list into your answer and tick it as you go.
 
-- [ ] `get_item` with the Brief summary, execution and tasks (`include`): the Scenarios (`SC-01`) with their values, the Risk, the agent review evidence. Missing review evidence: name `sw-security-review` when the latest resume says "security stage due" and its `resume.at` is after the `finishedAt` of the newest Coding task, else name `sw-review`; stop.
+- [ ] `get_item` with the Brief summary, execution, tasks and evidence (`include`): the Scenarios (`SC-01`) with their values, the Risk, the agent review evidence. Missing passed review evidence: name `sw-security-review` when the latest resume says "code review: pass; security stage due" and its `resume.at` is after the `finishedAt` of the newest Coding task; after a failed code review (a failed `agent_review` with `current` true, or a current "code review: failed" resume) name `send_back` to the developer after the person's yes; else name `sw-review`; stop.
 - [ ] Commands and environment checked.
 - [ ] A script per Scenario written.
 - [ ] Each script run twice, and once with an item in error.

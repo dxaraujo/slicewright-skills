@@ -2,7 +2,7 @@
 name: sw-security-review
 description: "Independent security review of a Slicewright item's change or of the whole project - known vulnerabilities (CVE, GHSA) of the dependencies and other artifacts, secrets in the code and the git history, authorization and input validation of every route or tool, common attacks by OWASP - with evidence for every finding and an exact verdict line. Reads, never edits. Use when the code review says \"security stage due\", or the person says \"security review\", \"review the security of slice-43\", \"audit the project's security\", \"check for CVEs\"."
 metadata:
-  kitVersion: "6.2.0"
+  kitVersion: "6.5.0"
   contractMajor: "6"
 ---
 
@@ -35,9 +35,11 @@ Copy this list into your answer and tick it as you go.
 
 Read `get_item` with `include` execution and tasks: the status, the latest resume (its text and `resume.at`) and the tasks (`title`, `finishedAt`). Compare the two times as the server wrote them, never with your own clock.
 
-Stage: the status is `agent_review`, the latest resume says "security stage due" and its `resume.at` is after the `finishedAt` of the newest Coding task (the item's last entry into Agent review): review the whole branch diff against the base, then record.
+Stage: the status is `agent_review`, the latest resume says "code review: pass; security stage due" and its `resume.at` is after the `finishedAt` of the newest Coding task (the item's last entry into Agent review): review the whole branch diff against the base, then record.
 
-Not due: the status is `agent_review` and the resume is absent, says no "security stage due", or is not after the `finishedAt` of the newest Coding task, or the item has no Coding task: record nothing and name `sw-review`, which runs first; a review the person asked for still runs, with its findings only reported.
+Failed review: the status is `agent_review`, the latest resume says "code review: failed" and its `resume.at` is after the `finishedAt` of the newest Coding task: record nothing, no evidence and no resume, and name `send_back` to the developer after the person's yes, since the code goes back before any security stage; a review the person asked for still runs, with its findings only reported.
+
+Not due: the status is `agent_review` and the resume is absent, says neither "code review: pass; security stage due" nor "code review: failed", or is not after the `finishedAt` of the newest Coding task, or the item has no Coding task: record nothing and name `sw-review`, which runs first; a review the person asked for still runs, with its findings only reported.
 
 On demand: any other status, or no item: review the whole project (or the path the person named), or the item's change (the whole branch diff against the base) when the person names an item, and record no evidence either way; the person decides what becomes an item.
 
