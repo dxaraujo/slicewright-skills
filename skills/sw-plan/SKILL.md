@@ -1,8 +1,8 @@
 ---
 name: sw-plan
-description: "Writes the Spec of a non-Trivial Slicewright item in the repository, before any code - a full Spec with an approval stop on Standard, a Quick Spec on Fast, a bugfix Spec on a Bug - with decisions, a done-criteria table and tasks that are test first, one per behaviour. Also replans an approved plan that no longer serves. Use when the person says \"plan slice-43\", \"write the spec\", \"make the tasks\", \"replan slice-43\", \"the plan changed\", or when sw-develop finds no Spec folder."
+description: "Writes the Spec of a non-Trivial Slicewright item in the repository, before any code - a full Spec with an approval stop on Standard, a Quick Spec on Fast, a bugfix Spec on a Bug - with decisions, a done-criteria table and tasks that are test first, one per behaviour. Also replans an approved plan that no longer serves. Use when the person says \"plan feature-43\", \"write the spec\", \"make the tasks\", \"replan feature-43\", \"the plan changed\", or when sw-develop finds no Spec folder."
 metadata:
-  kitVersion: "6.5.0"
+  kitVersion: "6.6.0"
   contractMajor: "6"
 ---
 
@@ -41,17 +41,17 @@ Copy this list into your answer and tick it as you go.
 The Brief lives in the app; the Spec lives in the repository, on the item's branch. It traces to the Brief's Rules and Scenario codes and never repeats its status or approvals.
 
 - **Format**: `openspec/` means OpenSpec; `.kiro/specs/` means Kiro. If both exist, ask the person which one this item uses, once. If neither exists, stop and name `sw-setup`, which asks once and creates the folder.
-- **Folder**: named by the item, `slice-43` or `bug-234`: `openspec/changes/slice-43/` or `.kiro/specs/slice-43/`.
+- **Folder**: named by the item, `feature-43` or `bug-234`: `openspec/changes/feature-43/` or `.kiro/specs/feature-43/`.
 - **Files by track**:
   - Standard: Kiro `requirements.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, `specs/<capability>/spec.md`, `design.md`, `tasks.md`.
-  - Fast, a slice: the same in one pass, with no `design.md` review (Kiro) or the decisions closing `proposal.md` and no `design.md` (OpenSpec).
+  - Fast, a feature: the same in one pass, with no `design.md` review (Kiro) or the decisions closing `proposal.md` and no `design.md` (OpenSpec).
   - Bug: Kiro `bugfix.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, a MODIFIED delta, `tasks.md`.
   - Trivial: no folder; everything is in the pull request.
   - A section with nothing to say reads "Not applicable."
 - **Criteria**: Kiro, EARS numbered `N.M`, each ending with its Scenario code: `1.1 WHEN <trigger>, THEN the <system> SHALL <visible result> (SC-01)`. OpenSpec: `## ADDED`, `## MODIFIED` (the whole new text) or `## REMOVED Requirements`, each `### Requirement:` with a `#### Scenario: SC-01 <title>` using WHEN and THEN. Every Scenario of the Brief appears once, with its code and values.
 - **`tasks.md`**: one task per behaviour, test first, with its done command and Scenario code; the last task is the full suite. Take the next unticked task and tick it in the commit that does it. Rework adds `[R1]`, `[R2]`.
-- **Validation**: OpenSpec `openspec validate slice-43 --strict` before asking for approval and before the pull request; fix and run again, never skip.
-- **Archive before merge**: when the full suite is green, the last commit is the archive (OpenSpec `openspec archive slice-43 --yes`; Kiro moves nothing). The agent never merges.
+- **Validation**: OpenSpec `openspec validate feature-43 --strict` before asking for approval and before the pull request; fix and run again, never skip.
+- **Archive before merge**: when the full suite is green, the last commit is the archive (OpenSpec `openspec archive feature-43 --yes`; Kiro moves nothing). The agent never merges.
 
 ## Hints, then research
 

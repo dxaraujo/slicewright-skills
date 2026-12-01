@@ -2,7 +2,7 @@
 name: sw-slicewright
 description: "Guide and router for Slicewright work. Use when the request is about an item, a sprint, the board or the flow and it is not clear which sw- skill fits."
 metadata:
-  kitVersion: "6.5.0"
+  kitVersion: "6.6.0"
   contractMajor: "6"
 ---
 
@@ -22,14 +22,14 @@ metadata:
 
 ## Choose the skill, then hand over
 
-Read the item with `get_item` when the request names one (`slice-43`, `43` or `#43`). Its type and status say where it is.
+Read the item with `get_item` when the request names one (`feature-43`, `43` or `#43`). Its type and status say where it is.
 
 Before acting, ask the person which flow they want, with your recommendation from the item's type and status, and wait for the answer. Then name the skill you hand to.
 
 | The request | Skill |
 |---|---|
 | Register something new | `sw-triage` |
-| Detail a slice or bug (Rules, Scenarios, Constraints, Questions) | `sw-refine` |
+| Detail a feature, bug or task (Rules, Scenarios, Constraints, Questions) | `sw-refine` |
 | Shape an Epic into a pitch | `sw-pitch` |
 | Write the PRD of an Epic | `sw-prd` |
 | Cut an Epic into slices | `sw-slice` |

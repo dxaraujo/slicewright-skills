@@ -2,7 +2,7 @@
 name: sw-pitch
 description: "Shapes a Slicewright Epic into a one-page pitch of five parts - problem, appetite, solution sketch, rabbit holes with no-gos, and out of scope - by interview and research, for Product to bet on. Use when the person says \"pitch this epic\", \"shape the epic\", \"write the pitch\", or an Epic is Accepted and needs a bet."
 metadata:
-  kitVersion: "6.5.0"
+  kitVersion: "6.6.0"
   contractMajor: "6"
 ---
 
@@ -38,7 +38,7 @@ metadata:
 ## Rules
 
 - A rule or a number without a source stays a Question in the Brief, with your recommendation.
-- A part that already fits in size L is a slice, not part of an Epic: say so and suggest `sw-refine`.
+- A part that already fits in size L is a feature, not part of an Epic: say so and suggest `sw-refine`.
 - The bet is Product's decision on the Epic's page (recorded by a person) and it moves the Epic to Specifying. You never move it and never record it yourself. Read the status with `get_item` later.
 
 ## The interview

@@ -1,8 +1,8 @@
 ---
 name: sw-develop
-description: "Takes a Slicewright item from Ready to its pull request, test first, task by task from the Spec's tasks.md, with a baseline, the full suite shown with its output, deviations, lessons and the archive as the last commit. Use when the person says \"develop slice-43\", \"implement this item\", \"start the item\", \"fix bug-234\", \"continue slice-43\", or a reviewer sent the item back."
+description: "Takes a Slicewright item from Ready to its pull request, test first, task by task from the Spec's tasks.md, with a baseline, the full suite shown with its output, deviations, lessons and the archive as the last commit. Use when the person says \"develop feature-43\", \"implement this item\", \"start the item\", \"fix bug-234\", \"continue feature-43\", or a reviewer sent the item back."
 metadata:
-  kitVersion: "6.5.0"
+  kitVersion: "6.6.0"
   contractMajor: "6"
 ---
 
@@ -36,7 +36,7 @@ Copy this list into your answer and tick it as you go.
 
 ## Start
 
-- The track is Trivial, Fast or Standard. A Slice with affected requirements is never Trivial. A size over L: offer an Epic instead.
+- The track is Trivial, Fast or Standard. A Feature with affected requirements is never Trivial. A size over L: offer an Epic instead.
 - Autonomy is one of the workflow's three keys, chosen at `start`:
   - manual: stop after each task, show it, continue only on the person's yes;
   - supervised: go task to task; stop at a deviation that needs a decision, when stuck, and before any push;
@@ -45,9 +45,9 @@ Copy this list into your answer and tick it as you go.
 
 ## Branch and worktree
 
-- The branch is named like the item, `slice-43`. Never work or commit on the base branch. If it exists (a resume), switch to it.
-- Create it from the remote's default branch: find the default (`origin/HEAD`), `git fetch`, then `git switch -c slice-43 origin/<default>`. If you cannot find the default, ask the person once; nothing is stored in the app.
-- Autopilot works in a worktree: `git worktree add -b slice-43 .slicewright/local/wt/slice-43 origin/<default>`. The path is always `.slicewright/local/wt/<item>`. Run every command (tests, commits, the archive) inside it; never write in the person's checkout. At a resume, stop if the worktree is missing or dirty. Several items may run in parallel, one worktree each.
+- The branch is named like the item, `feature-43`. Never work or commit on the base branch. If it exists (a resume), switch to it.
+- Create it from the remote's default branch: find the default (`origin/HEAD`), `git fetch`, then `git switch -c feature-43 origin/<default>`. If you cannot find the default, ask the person once; nothing is stored in the app.
+- Autopilot works in a worktree: `git worktree add -b feature-43 .slicewright/local/wt/feature-43 origin/<default>`. The path is always `.slicewright/local/wt/<item>`. Run every command (tests, commits, the archive) inside it; never write in the person's checkout. At a resume, stop if the worktree is missing or dirty. Several items may run in parallel, one worktree each.
 - Manual and supervised work on the branch in the person's checkout.
 - Cleanup: after the merge, at the next session, `git worktree remove` without `--force`. If it has dirty files, show them and the person decides. The local branch stays; the remote branch goes with the pull request's own delete option.
 
@@ -63,7 +63,7 @@ Copy this list into your answer and tick it as you go.
   - Commit small and tick the task in that same commit. A preparatory refactor is a plan task with its own commit.
 - Never touch a test to make it pass. If a test looks wrong, stop and ask the person.
 - After each task `log_progress`: `resume` (done, next), `tasks` (done and total), `branch`, `lessons`, `deviations`, `attempts`. `record_task` for Coding is one Task; its steps stay in `tasks.md`.
-- Where the format has a validation command (`openspec validate slice-43 --strict`), run it before the pull request.
+- Where the format has a validation command (`openspec validate feature-43 --strict`), run it before the pull request.
 
 ## Deviations
 
@@ -119,17 +119,17 @@ A claim has its evidence or it did not happen.
 The Brief lives in the app; the Spec lives in the repository, on the item's branch. It traces to the Brief's Rules and Scenario codes and never repeats its status or approvals.
 
 - **Format**: `openspec/` means OpenSpec; `.kiro/specs/` means Kiro. If both exist, ask the person which one this item uses, once. If neither exists, stop and name `sw-setup`, which asks once and creates the folder.
-- **Folder**: named by the item, `slice-43` or `bug-234`: `openspec/changes/slice-43/` or `.kiro/specs/slice-43/`.
+- **Folder**: named by the item, `feature-43` or `bug-234`: `openspec/changes/feature-43/` or `.kiro/specs/feature-43/`.
 - **Files by track**:
   - Standard: Kiro `requirements.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, `specs/<capability>/spec.md`, `design.md`, `tasks.md`.
-  - Fast, a slice: the same in one pass, with no `design.md` review (Kiro) or the decisions closing `proposal.md` and no `design.md` (OpenSpec).
+  - Fast, a feature: the same in one pass, with no `design.md` review (Kiro) or the decisions closing `proposal.md` and no `design.md` (OpenSpec).
   - Bug: Kiro `bugfix.md`, `design.md`, `tasks.md`; OpenSpec `proposal.md`, a MODIFIED delta, `tasks.md`.
   - Trivial: no folder; everything is in the pull request.
   - A section with nothing to say reads "Not applicable."
 - **Criteria**: Kiro, EARS numbered `N.M`, each ending with its Scenario code: `1.1 WHEN <trigger>, THEN the <system> SHALL <visible result> (SC-01)`. OpenSpec: `## ADDED`, `## MODIFIED` (the whole new text) or `## REMOVED Requirements`, each `### Requirement:` with a `#### Scenario: SC-01 <title>` using WHEN and THEN. Every Scenario of the Brief appears once, with its code and values.
 - **`tasks.md`**: one task per behaviour, test first, with its done command and Scenario code; the last task is the full suite. Take the next unticked task and tick it in the commit that does it. Rework adds `[R1]`, `[R2]`.
-- **Validation**: OpenSpec `openspec validate slice-43 --strict` before asking for approval and before the pull request; fix and run again, never skip.
-- **Archive before merge**: when the full suite is green, the last commit is the archive (OpenSpec `openspec archive slice-43 --yes`; Kiro moves nothing). The agent never merges.
+- **Validation**: OpenSpec `openspec validate feature-43 --strict` before asking for approval and before the pull request; fix and run again, never skip.
+- **Archive before merge**: when the full suite is green, the last commit is the archive (OpenSpec `openspec archive feature-43 --yes`; Kiro moves nothing). The agent never merges.
 
 ## Finish
 

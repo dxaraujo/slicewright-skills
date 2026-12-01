@@ -2,7 +2,7 @@
 name: sw-support
 description: "Helps a person attend a Slicewright Request - accept it, work it, conclude it - while the person decides and acts. Use when the person says \"attend this request\", \"support request-12\", \"help me answer this\", or an item of type Request needs work."
 metadata:
-  kitVersion: "6.5.0"
+  kitVersion: "6.6.0"
   contractMajor: "6"
 ---
 
@@ -28,7 +28,7 @@ The work is the person's and you only help. You propose, research and write note
 2. `attend` (Accepted to In progress); `update_item_state` for the assignee; `log_progress` as you work.
 3. Research the code and the item (`_research`) to help the person find the cause or the answer, with `file:line`.
 4. Say what you found and what you suggest. The person answers the customer, not you.
-5. A Request that needs code becomes a Bug or a Slice: `create_items` with `derivedFrom` set to the Request, after the operator's yes. Do not do the code here.
+5. A Request that needs code becomes a Bug or a Feature: `create_items` with `derivedFrom` set to the Request, after the operator's yes. Do not do the code here.
 6. When the person who attends says in the session that it is solved, `resolve_support` (to Done). Not before.
 
 ## What you do not do

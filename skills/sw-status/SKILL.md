@@ -1,8 +1,8 @@
 ---
 name: sw-status
-description: "Shows where Slicewright work stands and suggests the next step in a fixed order. Reads only. Use when the person says \"how are we doing\", \"where is slice-43\", \"what is blocked\", \"what should I do next\", \"what is next\"."
+description: "Shows where Slicewright work stands and suggests the next step in a fixed order. Reads only. Use when the person says \"how are we doing\", \"where is feature-43\", \"what is blocked\", \"what should I do next\", \"what is next\"."
 metadata:
-  kitVersion: "6.5.0"
+  kitVersion: "6.6.0"
   contractMajor: "6"
 ---
 
@@ -24,7 +24,7 @@ metadata:
 
 1. For the numbers, `get_dashboard`. Report what the server computed; where it lists `notAvailable`, say so and do not compute it yourself.
 2. For one item, `search_items` then `get_item`; say its status, warnings, who holds it and each blocked gate's `nextAction`.
-3. Answer short, with references (`slice-43`).
+3. Answer short, with references (`feature-43`).
 4. If the person asks what to do next, suggest one step (below).
 
 ## The next step

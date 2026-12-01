@@ -2,7 +2,7 @@
 name: sw-triage
 description: "Registers a new work item in Slicewright with the minimal fields of its kind, checks for duplicates, and proposes a type and track for a person to confirm. Use when something should be tracked: an idea, a bug, a request, \"register this\", \"open an item for\"."
 metadata:
-  kitVersion: "6.5.0"
+  kitVersion: "6.6.0"
   contractMajor: "6"
 ---
 
@@ -27,7 +27,7 @@ metadata:
 3. Write a title and a description in the person's words and who asked. Never put customer data in a title or description.
 4. Call `create_items`. The item is born without a type, in New: you never choose the type or the track. Creating items needs the operator's yes; on an item whose Autonomy is autopilot do not call it: record the suggestion as a deviation or a Question for a person to decide.
 5. Read it back with `get_item` and tell the person its reference.
-6. Propose, in words, the type (epic, slice, bug or request) and the track you would suggest, with the reason. A person triages: they accept it on the web.
+6. Propose, in words, the type (epic, feature, bug, task or request) and the track you would suggest, with the reason. A person triages: they accept it on the web.
 
 ## Minimal fields
 
