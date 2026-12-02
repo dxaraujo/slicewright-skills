@@ -2,15 +2,15 @@
 name: sw-plan
 description: "Writes the Spec of a Slicewright Feature or Bug in the repository while it is Accepted, before any code - a full Spec for a feature, a bugfix Spec for a bug - commits it on the item's branch, declares it as the plan and asks the one approval of the Brief and the plan, with decisions, a done-criteria table and tasks that are test first, one per behaviour. Also replans a plan that no longer serves. Use when the person says \"plan feature-43\", \"write the spec\", \"make the tasks\", \"replan feature-43\", \"the plan changed\", or an item in Accepted has its Brief and no plan yet."
 metadata:
-  kitVersion: "7.0.0"
-  contractMajor: "7"
+  kitVersion: "8.0.0"
+  contractMajor: "8"
 ---
 
 # Plan
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -26,7 +26,7 @@ The Brief is what and why, and lives in the app. The Spec is how, and lives in t
 
 Copy this list into your answer and tick it as you go.
 
-- [ ] `get_item` and `get_brief`: type, size, Rules, Scenarios (`SC-01`), Constraints. Read the Brief again if a person may have changed it.
+- [ ] `get_item` (with `include` `links`: its reference links) and `get_brief`: type, size, Rules, Scenarios (`S-01`), Constraints. Read the Brief again if a person may have changed it.
 - [ ] Type: a feature or a bug in Accepted, after `sw-refine`. A task has no Spec (everything is in the pull request): say so and stop. Larger than L: stop and offer to make it an Epic (the person decides).
 - [ ] Format and folder (below).
 - [ ] Hints from the person, then research.
@@ -49,7 +49,7 @@ The Brief lives in the app; the Spec lives in the repository, on the item's bran
   - Task: no folder; everything is in the pull request.
   - An Epic and a Request have no Spec.
   - A section with nothing to say reads "Not applicable."
-- **Criteria**: Kiro, EARS numbered `N.M`, each ending with its Scenario code: `1.1 WHEN <trigger>, THEN the <system> SHALL <visible result> (SC-01)`. OpenSpec: `## ADDED`, `## MODIFIED` (the whole new text) or `## REMOVED Requirements`, each `### Requirement:` with a `#### Scenario: SC-01 <title>` using WHEN and THEN. Every Scenario of the Brief appears once, with its code and values.
+- **Criteria**: Kiro, EARS numbered `N.M`, each ending with its Scenario code: `1.1 WHEN <trigger>, THEN the <system> SHALL <visible result> (S-01)`. OpenSpec: `## ADDED`, `## MODIFIED` (the whole new text) or `## REMOVED Requirements`, each `### Requirement:` with a `#### Scenario: S-01 <title>` using WHEN and THEN. Every Scenario of the Brief appears once, with its code and values.
 - **`tasks.md`**: one task per behaviour, test first, with its done command and Scenario code; the last task is the full suite. Take the next unticked task and tick it in the commit that does it. Rework adds `[R1]`, `[R2]`.
 - **Validation**: OpenSpec `openspec validate feature-43 --strict` before asking for approval and before the pull request; fix and run again, never skip.
 - **Archive before merge**: when the full suite is green, the last commit is the archive (OpenSpec `openspec archive feature-43 --yes`; Kiro moves nothing). The agent never merges.
@@ -66,13 +66,13 @@ Read the code before you write anything about it. Facts only: no plan, no opinio
 2. Then read, in this order: the structure of the area; the current flow; one or two analogues read end to end with their tests; what can be reused; the data; the tests; the documentation.
 3. Every fact has `file:line`. What you looked for and did not find goes in a section "Not found".
 4. A fact that has a source is found, never asked of the person.
-5. Keep the notes to about 150 lines. They go to the Brief's References and to the progress log, not to a new file.
+5. Keep the notes to about 150 lines, in the progress log (`log_progress` resume), not in a new file. List each source with a title and a URL or a path in the repository: the skill records it as a reference link of the item (`update_item_state` `reference`). The findings go where they are used: Questions and Rules in refinement, the pitch of an Epic, `design.md` at plan time.
 6. Stop when the questions are answered; do not read the whole repository.
 7. Say where a fact is uncertain instead of filling the gap.
 
 ## Decisions
 
-- Each real choice lists the alternatives (two or three), the one you recommend and the reason. A choice with no alternative is not a decision.
+- Each real choice lists the alternatives (two or three), the one you recommend and the reason, and is written into `design.md`. A choice with no alternative is not a decision. The plan never writes a Decision into the Brief.
 - An architectural or irreversible choice (a data model, a contract, a dependency, a migration): call the skill `sw-design` (agent `sw-architect`) for its alternatives and its recommendation; the choice is a stop: show it and wait for the person.
 - If the repository already has an ADR folder (`docs/adr`, `docs/decisions`, `adr`), an architectural decision also gets an ADR there. If it does not, the decision stays in the Spec. Never create the folder.
 - A rule, value or actor with no source in the Brief is a Question for the Brief, not a guess.

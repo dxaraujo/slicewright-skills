@@ -2,15 +2,15 @@
 name: sw-verify
 description: "Verifies a Slicewright item as a real user would, one script per Scenario run against the running app, with expected against obtained recorded, then opens the pull request or sends the item back. Also runs a person-led acceptance run on the branch. Use when the person says \"verify feature-43\", \"run the scenarios\", \"check it works\", \"acceptance run for feature-43\", or after the agent review passed."
 metadata:
-  kitVersion: "7.0.0"
-  contractMajor: "7"
+  kitVersion: "8.0.0"
+  contractMajor: "8"
 ---
 
 # Verify
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -26,7 +26,7 @@ A green test proves the code does what the test says. Verification proves the sy
 
 Copy this list into your answer and tick it as you go.
 
-- [ ] `get_item` with the Brief summary, execution, tasks and evidence (`include`): the Scenarios (`SC-01`) with their values, the Risk, the agent review evidence. Missing passed review evidence: name `sw-security-review` when the latest resume says "code review: pass; security stage due" and its `resume.at` is after the `finishedAt` of the newest Coding task; after a failed code review (a failed `agent_review` with `current` true, or a current "code review: failed" resume) name `send_back` to the developer after the person's yes; else name `sw-review`; stop.
+- [ ] `get_item` with the Brief summary, execution, tasks and evidence (`include`): the Scenarios (`S-01`) with their values, the Risk, the agent review evidence. Missing passed review evidence: name `sw-security-review` when the latest resume says "code review: pass; security stage due" and its `resume.at` is after the `finishedAt` of the newest Coding task; after a failed code review (a failed `agent_review` with `current` true, or a current "code review: failed" resume) name `send_back` to the developer after the person's yes; else name `sw-review`; stop.
 - [ ] Commands and environment checked.
 - [ ] A script per Scenario written.
 - [ ] Each script run twice, and once with an item in error.

@@ -2,15 +2,15 @@
 name: sw-support
 description: "Helps a person attend a Slicewright Request - accept it, work it, conclude it - while the person decides and acts. Use when the person says \"attend this request\", \"support request-12\", \"help me answer this\", or an item of type Request needs work."
 metadata:
-  kitVersion: "7.0.0"
-  contractMajor: "7"
+  kitVersion: "8.0.0"
+  contractMajor: "8"
 ---
 
 # Support
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -46,7 +46,7 @@ Read the code before you write anything about it. Facts only: no plan, no opinio
 2. Then read, in this order: the structure of the area; the current flow; one or two analogues read end to end with their tests; what can be reused; the data; the tests; the documentation.
 3. Every fact has `file:line`. What you looked for and did not find goes in a section "Not found".
 4. A fact that has a source is found, never asked of the person.
-5. Keep the notes to about 150 lines. They go to the Brief's References and to the progress log, not to a new file.
+5. Keep the notes to about 150 lines, in the progress log (`log_progress` resume), not in a new file. List each source with a title and a URL or a path in the repository: the skill records it as a reference link of the item (`update_item_state` `reference`). The findings go where they are used: Questions and Rules in refinement, the pitch of an Epic, `design.md` at plan time.
 6. Stop when the questions are answered; do not read the whole repository.
 7. Say where a fact is uncertain instead of filling the gap.
 

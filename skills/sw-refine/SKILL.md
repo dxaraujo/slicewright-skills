@@ -2,15 +2,15 @@
 name: sw-refine
 description: "Refines an accepted Slicewright Feature or Bug into a Brief a person can approve - Rules, Scenarios (Given, When, Then, with real values), Constraints and Questions - by interview and research, with Example Mapping for sizes M and L. Use when the person says \"refine feature-43\", \"detail this item\", \"write the scenarios\", \"what are the rules of this bug\", or an item is Accepted and not yet Ready."
 metadata:
-  kitVersion: "7.0.0"
-  contractMajor: "7"
+  kitVersion: "8.0.0"
+  contractMajor: "8"
 ---
 
 # Refine
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -55,14 +55,14 @@ Many question cards, or a rule with no example, mean the item is not ready. Say 
 
 - Given, When, Then. The Then is visible and checkable by someone who did not write it: a value on a screen, a status, a field, a response.
 - Real values from the examples, never "a valid user" or "some amount".
-- Each Scenario has a code `SC-01`, `SC-02`. A code is never renumbered, not even after one is removed: the Spec and the tests cite it.
+- Each Scenario has a code `S-01`, `S-02`. A code is never renumbered, not even after one is removed: the Spec and the tests cite it.
 - One behaviour per Scenario. A Scenario with "and then" twice is two.
 - Every Rule has at least one Scenario, and every Scenario answers to a Rule.
 
 ## Constraints and Questions
 
 - Constraints: what the work must not break (a contract, a screen, a limit). Each cites where it comes from.
-- Questions: every gap, with your recommendation and the reason. To propose a Decision, add a Question with your recommendation: the person decides on the web.
+- Questions: every gap, with your recommendation and the reason. A design choice is not the Brief's: leave it to the plan. A choice only the person can make is a Question with your recommendation: the person answers on the web.
 - Open Questions block the next step: tell the person which ones and that they answer on the web.
 
 ## Size and splitting
@@ -74,7 +74,8 @@ Many question cards, or a rule with no example, mean the item is not ready. Say 
 
 ## Writing
 
-- `update_brief` `add`: Rules, Scenarios, Constraints, References (the sources and the research notes) and Questions.
+- `update_brief` `add`: Rules, Scenarios, Constraints (restrictions and out of scope) and Questions.
+- Each source (a page or a file) becomes a reference link: `update_item_state` with `reference` `{ add: { title, url } }`.
 - Never invent a rule or a value. On an item whose Autonomy is autopilot add only Questions.
 - Read the Brief back with `get_brief` before you show it.
 
@@ -109,7 +110,7 @@ Read the code before you write anything about it. Facts only: no plan, no opinio
 2. Then read, in this order: the structure of the area; the current flow; one or two analogues read end to end with their tests; what can be reused; the data; the tests; the documentation.
 3. Every fact has `file:line`. What you looked for and did not find goes in a section "Not found".
 4. A fact that has a source is found, never asked of the person.
-5. Keep the notes to about 150 lines. They go to the Brief's References and to the progress log, not to a new file.
+5. Keep the notes to about 150 lines, in the progress log (`log_progress` resume), not in a new file. List each source with a title and a URL or a path in the repository: the skill records it as a reference link of the item (`update_item_state` `reference`). The findings go where they are used: Questions and Rules in refinement, the pitch of an Epic, `design.md` at plan time.
 6. Stop when the questions are answered; do not read the whole repository.
 7. Say where a fact is uncertain instead of filling the gap.
 
@@ -125,7 +126,7 @@ The Brief lives in the app; the Spec lives in the repository, on the item's bran
   - Task: no folder; everything is in the pull request.
   - An Epic and a Request have no Spec.
   - A section with nothing to say reads "Not applicable."
-- **Criteria**: Kiro, EARS numbered `N.M`, each ending with its Scenario code: `1.1 WHEN <trigger>, THEN the <system> SHALL <visible result> (SC-01)`. OpenSpec: `## ADDED`, `## MODIFIED` (the whole new text) or `## REMOVED Requirements`, each `### Requirement:` with a `#### Scenario: SC-01 <title>` using WHEN and THEN. Every Scenario of the Brief appears once, with its code and values.
+- **Criteria**: Kiro, EARS numbered `N.M`, each ending with its Scenario code: `1.1 WHEN <trigger>, THEN the <system> SHALL <visible result> (S-01)`. OpenSpec: `## ADDED`, `## MODIFIED` (the whole new text) or `## REMOVED Requirements`, each `### Requirement:` with a `#### Scenario: S-01 <title>` using WHEN and THEN. Every Scenario of the Brief appears once, with its code and values.
 - **`tasks.md`**: one task per behaviour, test first, with its done command and Scenario code; the last task is the full suite. Take the next unticked task and tick it in the commit that does it. Rework adds `[R1]`, `[R2]`.
 - **Validation**: OpenSpec `openspec validate feature-43 --strict` before asking for approval and before the pull request; fix and run again, never skip.
 - **Archive before merge**: when the full suite is green, the last commit is the archive (OpenSpec `openspec archive feature-43 --yes`; Kiro moves nothing). The agent never merges.

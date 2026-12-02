@@ -2,15 +2,15 @@
 name: sw-ceremonies
 description: "Prepares, never runs, a Slicewright sprint review or retrospective - the numbers, the cycle's lessons crossed with the team's rules, reserve against consumed. Use when the person says \"prepare the review\", \"prepare the retro\", \"numbers for the sprint review\", \"lessons of the sprint\"."
 metadata:
-  kitVersion: "7.0.0"
-  contractMajor: "7"
+  kitVersion: "8.0.0"
+  contractMajor: "8"
 ---
 
 # Ceremonies
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.

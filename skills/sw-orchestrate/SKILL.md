@@ -2,15 +2,15 @@
 name: sw-orchestrate
 description: "Runs several Slicewright items in autopilot at once, each in its own worktree, in rounds that share no area and respect the dependencies between items, stopping only the item that waits for the person. Use when the person says \"run several items\", \"orchestrate\", \"run the Ready items in parallel\", \"continue the orchestration\"."
 metadata:
-  kitVersion: "7.0.0"
-  contractMajor: "7"
+  kitVersion: "8.0.0"
+  contractMajor: "8"
 ---
 
 # Orchestrate
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (7). If they differ, stop with one line: "This kit is for contract 7.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -35,7 +35,7 @@ You run in the main conversation: you choose the items, hand each one to its ski
 A round is the set of items you start together.
 
 - The candidates are the dashboard's `pullable` items (`get_dashboard`), in its order; a Ready item has no autonomy yet, and each one you start runs in autopilot.
-- The areas of an item come from the item's Spec on its branch when it exists (the files the proposal and the design name); else from its Brief, the References and Constraints read with `get_brief`. An item whose areas cannot be read is exclusive: it runs alone.
+- The areas of an item come from the item's Spec on its branch when it exists (the files the proposal and the design name); else from the Constraints of its Brief (`get_brief`) and the item's reference links (`get_item` `include` `links`). An item whose areas cannot be read is exclusive: it runs alone.
 - Two items that change the same file, screen or part of the system never share a round: the later one in backlog order waits ("waits for <ref>: <the shared area>").
 - An item that adds a migration or changes `packages/contract` runs alone, and so does one that may.
 - Each item runs in `.slicewright/local/wt/<item>` on its own branch, as `sw-develop` says for autopilot; nothing is written in the person's checkout.
