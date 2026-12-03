@@ -2,7 +2,7 @@
 name: sw-plan
 description: "Writes the Spec of a Slicewright Feature or Bug in the repository while it is Accepted, before any code - a full Spec for a feature, a bugfix Spec for a bug - commits it on the item's branch, declares it as the plan and asks the one approval of the Brief and the plan, with decisions, a done-criteria table and tasks that are test first, one per behaviour. Also replans a plan that no longer serves. Use when the person says \"plan feature-43\", \"write the spec\", \"make the tasks\", \"replan feature-43\", \"the plan changed\", or an item in Accepted has its Brief and no plan yet."
 metadata:
-  kitVersion: "8.0.0"
+  kitVersion: "8.1.0"
   contractMajor: "8"
 ---
 
@@ -109,7 +109,9 @@ Read the code before you write anything about it. Facts only: no plan, no opinio
 Never approve for a person. Show what is to be approved (read it first), ask in this session, and only after the person's yes call `record_approval` with their words in `personSaid` and the revisions they saw. Never from an earlier session, never on your own judgment, never a gate you edited. A refused role or a `pending` result: stop and tell them.
 
 - **The Brief and the plan of a feature or a bug are one approval.** Read `get_brief`, show its summary (the Brief revision, the plan revision and its path, what is approved and what is missing), and after her yes send `briefRev` and `planRev`. `approve.no_plan`: no plan is declared yet, so call `sw-plan` first. A refusal as out of date (`stale.revision`) means the Brief or the plan moved: read it again and show it again.
-- **The human review of the pull request.** Ask her, in her language, "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, then merge. Her approval or her merge on the host is her review too: say it, merge or read the merge, and record the `merged` evidence.
+- **The human review of the pull request.** Its path depends on `get_context.codeHost`.
+  - **Unconnected** (`codeHost` is null): ask her, in her language, "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, then merge. Her approval or her merge on the host is her review too: say it, merge or read the merge, and record the `merged` evidence.
+  - **Connected to GitHub**: ask "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, or read her approval or merge on GitHub. After her yes, merge on GitHub. Never record `merged`, and do not call `merge` while the server can move the item: read `get_item` until the item is Done. If it is not Done after a minute and holds no verified `merged`, ask her to use "Conferir agora" (Settings, Repository). If it holds a verified `merged` and another gate or a block holds it, tell her the `nextAction`; once that is cleared, call `complete_transition` `merge` with no evidence.
 - **Cancel**: an agent's `update_item_state` `cancel` needs her words in `personSaid`; without them it waits for her on the web.
 
 ## Replan mode

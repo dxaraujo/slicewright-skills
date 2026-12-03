@@ -2,7 +2,7 @@
 name: sw-orchestrate
 description: "Runs several Slicewright items in autopilot at once, each in its own worktree, in rounds that share no area and respect the dependencies between items, stopping only the item that waits for the person. Use when the person says \"run several items\", \"orchestrate\", \"run the Ready items in parallel\", \"continue the orchestration\"."
 metadata:
-  kitVersion: "8.0.0"
+  kitVersion: "8.1.0"
   contractMajor: "8"
 ---
 
@@ -78,7 +78,7 @@ An item is finished when its human review is approved and only the merge is left
 2. Call `record_approval` of kind `pull_request` with her words ("o PR está aprovado?"), unless her approval or merge on the host already met the human review gate of `merge`.
 3. Read `get_item` again; stop before the host merge if a gate of `merge` other than the evidence is blocked, and tell her its `nextAction`.
 4. Unless the pull request is merged already, merge on the host.
-5. Call `complete_transition` `merge` with the `merged` evidence and the pull request's link.
+5. In a project connected to GitHub (`get_context.codeHost`), read `get_item` until it is Done: the server records the merge and moves the item. Otherwise call `complete_transition` `merge` with the `merged` evidence and the pull request's link.
 
 - Merge one item at a time and stop at the first failure (a refusal, a conflict, a check): say what merged and what did not.
 - A pull request merged on the host with its item still in Review goes straight to step 5: never merge a pull request twice.
@@ -101,7 +101,9 @@ The state of the orchestration lives in the app: write no queue, round or state 
 Never approve for a person. Show what is to be approved (read it first), ask in this session, and only after the person's yes call `record_approval` with their words in `personSaid` and the revisions they saw. Never from an earlier session, never on your own judgment, never a gate you edited. A refused role or a `pending` result: stop and tell them.
 
 - **The Brief and the plan of a feature or a bug are one approval.** Read `get_brief`, show its summary (the Brief revision, the plan revision and its path, what is approved and what is missing), and after her yes send `briefRev` and `planRev`. `approve.no_plan`: no plan is declared yet, so call `sw-plan` first. A refusal as out of date (`stale.revision`) means the Brief or the plan moved: read it again and show it again.
-- **The human review of the pull request.** Ask her, in her language, "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, then merge. Her approval or her merge on the host is her review too: say it, merge or read the merge, and record the `merged` evidence.
+- **The human review of the pull request.** Its path depends on `get_context.codeHost`.
+  - **Unconnected** (`codeHost` is null): ask her, in her language, "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, then merge. Her approval or her merge on the host is her review too: say it, merge or read the merge, and record the `merged` evidence.
+  - **Connected to GitHub**: ask "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, or read her approval or merge on GitHub. After her yes, merge on GitHub. Never record `merged`, and do not call `merge` while the server can move the item: read `get_item` until the item is Done. If it is not Done after a minute and holds no verified `merged`, ask her to use "Conferir agora" (Settings, Repository). If it holds a verified `merged` and another gate or a block holds it, tell her the `nextAction`; once that is cleared, call `complete_transition` `merge` with no evidence.
 - **Cancel**: an agent's `update_item_state` `cancel` needs her words in `personSaid`; without them it waits for her on the web.
 
 ## Never

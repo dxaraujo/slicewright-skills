@@ -2,7 +2,7 @@
 name: sw-verify
 description: "Verifies a Slicewright item as a real user would, one script per Scenario run against the running app, with expected against obtained recorded, then opens the pull request or sends the item back. Also runs a person-led acceptance run on the branch. Use when the person says \"verify feature-43\", \"run the scenarios\", \"check it works\", \"acceptance run for feature-43\", or after the agent review passed."
 metadata:
-  kitVersion: "8.0.0"
+  kitVersion: "8.1.0"
   contractMajor: "8"
 ---
 
