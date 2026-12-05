@@ -2,7 +2,7 @@
 name: sw-prd
 description: "Writes the PRD of a Slicewright Epic after its pitch is accepted - objectives, actors, rules with their source, Scenarios, out of scope - as the summary in the app and the Spec file in the repository. Use when the person says \"write the PRD\", \"specify the epic\", or an Epic is in Specifying."
 metadata:
-  kitVersion: "8.1.0"
+  kitVersion: "8.2.0"
   contractMajor: "8"
 ---
 

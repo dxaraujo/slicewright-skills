@@ -2,7 +2,7 @@
 name: sw-review
 description: "Independent review of a Slicewright plan or code against the Brief and the Spec, with evidence for every finding and an exact verdict line. Reads, never writes code, never reviews its own work. Use when the person says \"review feature-43\", \"review the plan\", \"check the plan\", \"is this ready for review\", \"review this pull request\", or after an item is submitted for agent review."
 metadata:
-  kitVersion: "8.1.0"
+  kitVersion: "8.2.0"
   contractMajor: "8"
 ---
 

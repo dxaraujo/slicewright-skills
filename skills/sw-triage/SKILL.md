@@ -2,7 +2,7 @@
 name: sw-triage
 description: "Registers a new work item in Slicewright with the minimal fields of its kind, checks for duplicates, and proposes a type and a size for a person to confirm. Use when something should be tracked: an idea, a bug, a request, \"register this\", \"open an item for\"."
 metadata:
-  kitVersion: "8.1.0"
+  kitVersion: "8.2.0"
   contractMajor: "8"
 ---
 

@@ -2,7 +2,7 @@
 name: sw-design
 description: "Weighs a hard design choice of a Slicewright item with its alternatives, or finds the root cause of a failure with proof, and returns it; the person decides. Reads only. Use when sw-plan or sw-develop stop at an architectural or irreversible choice (a data model, a contract, how two parts meet), or a failure whose cause does not show after a first look."
 metadata:
-  kitVersion: "8.1.0"
+  kitVersion: "8.2.0"
   contractMajor: "8"
 ---
 

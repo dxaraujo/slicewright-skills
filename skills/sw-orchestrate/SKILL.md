@@ -2,7 +2,7 @@
 name: sw-orchestrate
 description: "Runs several Slicewright items in autopilot at once, each in its own worktree, in rounds that share no area and respect the dependencies between items, stopping only the item that waits for the person. Use when the person says \"run several items\", \"orchestrate\", \"run the Ready items in parallel\", \"continue the orchestration\"."
 metadata:
-  kitVersion: "8.1.0"
+  kitVersion: "8.2.0"
   contractMajor: "8"
 ---
 
