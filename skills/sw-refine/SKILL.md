@@ -2,7 +2,7 @@
 name: sw-refine
 description: "Refines an accepted Slicewright Feature or Bug into a Brief a person can approve - Rules, Scenarios (Given, When, Then, with real values), Constraints and Questions - by interview and research, with Example Mapping for sizes M and L. Use when the person says \"refine feature-43\", \"detail this item\", \"write the scenarios\", \"what are the rules of this bug\", or an item is Accepted and not yet Ready."
 metadata:
-  kitVersion: "9.0.0"
+  kitVersion: "9.3.0"
   contractMajor: "9"
 ---
 
@@ -91,7 +91,14 @@ Never approve for a person. Show what is to be approved (read it first), ask in 
 - **The Brief and the plan of a feature or a bug are one approval.** Read `get_brief`, show its summary (the Brief revision, the plan revision and its path, what is approved and what is missing), and after her yes send `briefRev` and `planRev`. `approve.no_plan`: no plan is declared yet, so call `sw-plan` first. A refusal as out of date (`stale.revision`) means the Brief or the plan moved: read it again and show it again.
 - **The human review of the pull request.** Its path depends on `get_context.codeHost`.
   - **Unconnected** (`codeHost` is null): ask her, in her language, "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, then merge. Her approval or her merge on the host is her review too: say it, merge or read the merge, and record the `merged` evidence.
-  - **Connected to GitHub**: ask "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, or read her approval or merge on GitHub. After her yes, merge on GitHub. Never record `merged`, and do not call `merge` while the server can move the item: read `get_item` until the item is Done. If it is not Done after a minute and holds no verified `merged`, ask her to use "Conferir agora" (Settings, Repository). If it holds a verified `merged` and another gate or a block holds it, tell her the `nextAction`; once that is cleared, call `complete_transition` `merge` with no evidence.
+  - **Connected to GitHub**: ask "o PR está aprovado?" and record `record_approval` of kind `pull_request` with her words, or read her approval or merge on GitHub. You never merge on GitHub yourself: when her yes completes the human review, the server merges an obvious pull request. After `record_approval`, read `merge` in the answer:
+    - **`merged`**: read `get_item` until the item is Done.
+    - **`not_merged` with `checks_pending`**: tell her the server merges when the checks turn green; read `get_item` until Done, or until a refusal appears in its history, and say that refusal.
+    - **`behind_base` or `head_moved`**: tell her. Bring the branch up to date only if she asks, by sw-develop's rules (merge the base, never rebase); after her yes again, record it again: the merge is tried again.
+    - **`permission_missing`**: tell her to accept the App's new permissions on GitHub (the installation's settings), then record her yes again.
+    - **`github_unavailable`, `rate_limited`, `mergeability_unknown` or `merge_in_progress`**: record the same yes once more after a minute; if it is still not merged, tell her.
+    - **Any other reason** (`checks_failed`, `changes_requested`, `conflict`, `blocked_by_github`, `rebase_not_allowed`, `not_open`, `not_items_pull_request`, `no_pull_request`, `merge_refused`): tell her the reason in her words; the merge is hers on GitHub, and you never merge on GitHub.
+    - Never record `merged`, and do not call `merge` while the server can move the item: read `get_item` until the item is Done. If it is not Done after a minute and holds no verified `merged`, ask her to use "Conferir agora" (Settings, Repository). If it holds a verified `merged` and another gate or a block holds it, tell her the `nextAction`; once that is cleared, call `complete_transition` `merge` with no evidence.
 - **Cancel**: an agent's `update_item_state` `cancel` needs her words in `personSaid`; without them it waits for her on the web.
 
 ## The interview

@@ -2,7 +2,7 @@
 name: sw-setup
 description: "Sets up Slicewright in this project, from inside the client - installs the agents, merges the project rule (Claude Code) and the MCP entry, checks the token variable and the contract, picks the Spec format and writes the project's Commands section. Run once per project. Use when the person says \"set up slicewright\", \"install the agents\", \"connect this client\", \"check the connection\", or when another skill stops and names sw-setup."
 metadata:
-  kitVersion: "9.0.0"
+  kitVersion: "9.3.0"
   contractMajor: "9"
 ---
 

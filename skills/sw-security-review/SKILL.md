@@ -2,7 +2,7 @@
 name: sw-security-review
 description: "Independent security review of a Slicewright item's change or of the whole project - known vulnerabilities (CVE, GHSA) of the dependencies and other artifacts, secrets in the code and the git history, authorization and input validation of every route or tool, common attacks by OWASP - with evidence for every finding and an exact verdict line. Reads, never edits. Use when the code review says \"security stage due\", or the person says \"security review\", \"review the security of feature-43\", \"audit the project's security\", \"check for CVEs\"."
 metadata:
-  kitVersion: "9.0.0"
+  kitVersion: "9.3.0"
   contractMajor: "9"
 ---
 
