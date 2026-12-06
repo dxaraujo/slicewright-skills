@@ -2,15 +2,15 @@
 name: sw-plan
 description: "Writes the Spec of a Slicewright Feature or Bug in the repository while it is Accepted, before any code - a full Spec for a feature, a bugfix Spec for a bug - commits it on the item's branch, declares it as the plan and asks the one approval of the Brief and the plan, with decisions, a done-criteria table and tasks that are test first, one per behaviour. Also replans a plan that no longer serves. Use when the person says \"plan feature-43\", \"write the spec\", \"make the tasks\", \"replan feature-43\", \"the plan changed\", or an item in Accepted has its Brief and no plan yet."
 metadata:
-  kitVersion: "8.2.0"
-  contractMajor: "8"
+  kitVersion: "9.0.0"
+  contractMajor: "9"
 ---
 
 # Plan
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (9). If they differ, stop with one line: "This kit is for contract 9.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.

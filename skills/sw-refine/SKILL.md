@@ -2,15 +2,15 @@
 name: sw-refine
 description: "Refines an accepted Slicewright Feature or Bug into a Brief a person can approve - Rules, Scenarios (Given, When, Then, with real values), Constraints and Questions - by interview and research, with Example Mapping for sizes M and L. Use when the person says \"refine feature-43\", \"detail this item\", \"write the scenarios\", \"what are the rules of this bug\", or an item is Accepted and not yet Ready."
 metadata:
-  kitVersion: "8.2.0"
-  contractMajor: "8"
+  kitVersion: "9.0.0"
+  contractMajor: "9"
 ---
 
 # Refine
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (9). If they differ, stop with one line: "This kit is for contract 9.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -27,6 +27,7 @@ You turn an accepted item into a Brief: what and why, in the app. You write no c
 Copy this list into your answer and tick it as you go.
 
 - [ ] `get_item` and `get_brief`. A record marked `needsReview` depends on something that changed: ask before relying on it.
+- [ ] A Feature with a parent Epic: read the Epic's pitch first (`get_brief` of the parent Epic), so the interview starts from what the bet approved.
 - [ ] `record_task` start (your own work).
 - [ ] Search the current requirements (below).
 - [ ] Research the touched code (`_research`), only to ask better questions.
@@ -67,7 +68,7 @@ Many question cards, or a rule with no example, mean the item is not ready. Say 
 
 ## Size and splitting
 
-- Propose the size (S, M or L) with the reason. A size over L means split it into slices, or make it an Epic if the parts are separate deliveries: tell the person, who decides.
+- Propose the size (S, M or L) with the reason. A size over L means split it into smaller Features, or make it an Epic if the parts are separate deliveries: tell the person, who decides.
 - A large doubt is not a size. A doubt that research can answer means research; one that only trying can answer means a prototype. Never an Epic for a doubt: only size makes an Epic.
 - A prototype counts only when the client approved it; one nobody approved is not a source.
 - If you split, each part keeps the Scenario codes it takes and gets its own Brief.

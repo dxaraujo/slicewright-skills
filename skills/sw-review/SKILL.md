@@ -2,15 +2,15 @@
 name: sw-review
 description: "Independent review of a Slicewright plan or code against the Brief and the Spec, with evidence for every finding and an exact verdict line. Reads, never writes code, never reviews its own work. Use when the person says \"review feature-43\", \"review the plan\", \"check the plan\", \"is this ready for review\", \"review this pull request\", or after an item is submitted for agent review."
 metadata:
-  kitVersion: "8.2.0"
-  contractMajor: "8"
+  kitVersion: "9.0.0"
+  contractMajor: "9"
 ---
 
 # Review
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (9). If they differ, stop with one line: "This kit is for contract 9.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.

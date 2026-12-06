@@ -2,8 +2,8 @@
 name: sw-setup
 description: "Sets up Slicewright in this project, from inside the client - installs the agents, merges the project rule (Claude Code) and the MCP entry, checks the token variable and the contract, picks the Spec format and writes the project's Commands section. Run once per project. Use when the person says \"set up slicewright\", \"install the agents\", \"connect this client\", \"check the connection\", or when another skill stops and names sw-setup."
 metadata:
-  kitVersion: "8.2.0"
-  contractMajor: "8"
+  kitVersion: "9.0.0"
+  contractMajor: "9"
 ---
 
 # Setup
@@ -19,7 +19,7 @@ How to run: one question per message. Detect first, then ask the person to confi
 3. Claude Code only: the project rule. Show the `permissions.deny` entries of `assets/settings/claude-code/.claude/settings.json` and ask before writing. On yes, merge them into `permissions.deny` of `.claude/settings.json`: create the file if missing, keep every other key and entry, add nothing twice. On no, write nothing and mark the step `skipped`. If the file does not parse as JSON, leave it byte for byte as it is and show the `permissions.deny` snippet to paste. Other clients: `skipped`.
 4. Open the client's MCP file. If the `slicewright` entry is missing, merge it in and keep every other entry; if the file cannot be parsed, leave it alone and show the entry to paste. Replace `<origin>` with the server's address (ask). A production address is never accepted as the test URL.
 5. Check that `APP_MCP_TOKEN` is set: report "set" or "not set", never its value. Not set: tell the person to export it in the shell the client starts from, and mark step 6 as `not run`.
-6. Call `get_context` once. Works and the major of `contractVersion` is 8: say so. Otherwise say which: the token does not work, or the server speaks another contract and the kit tag of its major must be installed.
+6. Call `get_context` once. Works and the major of `contractVersion` is 9: say so. Otherwise say which: the token does not work, or the server speaks another contract and the kit tag of its major must be installed.
 7. Spec format: look for `openspec/` and `.kiro/specs/` and confirm what you find. If neither exists, ask once which to use and create the folder: run the tool's own init if it is installed, otherwise create the empty folder. If both exist, say so and leave the choice to each item.
 8. Add `.slicewright/local/` to `.gitignore`, merging: create the file if missing, keep every line, add nothing twice.
 9. Commands: read the "Commands" section of the client's instruction file. If it is missing, ask for the commands one at a time and, after a yes to the text you show, write it there, adding to the file and never replacing what is in it.

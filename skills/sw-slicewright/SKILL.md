@@ -2,15 +2,15 @@
 name: sw-slicewright
 description: "Guide and router for Slicewright work. Use when the request is about an item, a sprint, the board or the flow and it is not clear which sw- skill fits."
 metadata:
-  kitVersion: "8.2.0"
-  contractMajor: "8"
+  kitVersion: "9.0.0"
+  contractMajor: "9"
 ---
 
 # Slicewright router
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (9). If they differ, stop with one line: "This kit is for contract 9.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
@@ -30,9 +30,9 @@ Before acting, ask the person which flow they want, with your recommendation fro
 |---|---|
 | Register something new | `sw-triage` |
 | Detail a feature, bug or task (Rules, Scenarios, Constraints, Questions) | `sw-refine` |
-| Shape an Epic into a pitch | `sw-pitch` |
-| Write the PRD of an Epic | `sw-prd` |
-| Cut an Epic into slices | `sw-slice` |
+| Shape an Epic into a pitch, with the list of Features the bet creates | `sw-pitch` |
+| "Write the PRD" or "slice the epic": the pitch holds both now | `sw-pitch` |
+| Add Features to an Epic in Delivering | `sw-pitch` |
 | Plan a feature or a bug (the Spec, declared and approved with the Brief) | `sw-plan` |
 | Build an item to the pull request | `sw-develop` |
 | Run several Ready items at once, each in its worktree | `sw-orchestrate` |

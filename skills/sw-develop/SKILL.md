@@ -2,15 +2,15 @@
 name: sw-develop
 description: "Takes a Slicewright item from Ready to its pull request, test first, task by task from the Spec's tasks.md, with a baseline, the full suite shown with its output, deviations, lessons and the archive as the last commit. Use when the person says \"develop feature-43\", \"implement this item\", \"start the item\", \"fix bug-234\", \"continue feature-43\", or a reviewer sent the item back."
 metadata:
-  kitVersion: "8.2.0"
-  contractMajor: "8"
+  kitVersion: "9.0.0"
+  contractMajor: "9"
 ---
 
 # Develop
 
 ## Before anything
 
-1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (8). If they differ, stop with one line: "This kit is for contract 8.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
+1. Call `get_context`. Compare the major of its `contractVersion` with this kit's (9). If they differ, stop with one line: "This kit is for contract 9.x; the server speaks <its version>: install the kit tag of the server's major (`npx skills add dxaraujo/slicewright-skills@v<major>.x.y`)." Do nothing else.
 2. Follow `rules` from `get_context`: they are what the team adopted from its lessons.
 3. Speak to the person in their language (the profile language from `get_context`, or the project's).
 4. Every call carries `origin: {agent, skill}`: your client's name and this skill's name. It is declared, never used to authorize.
